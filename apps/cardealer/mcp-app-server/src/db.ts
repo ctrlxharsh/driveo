@@ -1,10 +1,24 @@
 import { DatabaseSync } from 'node:sqlite';
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 
 dotenv.config();
 
-const dbPath = process.env.DB_PATH || path.resolve(__dirname, '../../car_database.sqlite');
+function resolveDbPath(): string {
+  if (process.env.DB_PATH && fs.existsSync(process.env.DB_PATH)) {
+    return process.env.DB_PATH;
+  }
+  const candidate1 = path.resolve(__dirname, '../../car_database.sqlite');
+  if (fs.existsSync(candidate1)) return candidate1;
+  const candidate2 = path.resolve(process.cwd(), 'car_database.sqlite');
+  if (fs.existsSync(candidate2)) return candidate2;
+  const candidate3 = path.resolve(process.cwd(), '../car_database.sqlite');
+  if (fs.existsSync(candidate3)) return candidate3;
+  return process.env.DB_PATH || candidate1;
+}
+
+const dbPath = resolveDbPath();
 export const db = new DatabaseSync(dbPath);
 
 export interface FilterParams {

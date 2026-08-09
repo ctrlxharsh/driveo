@@ -1,5 +1,11 @@
-if (typeof window !== 'undefined' && !(window as any).process) {
-  (window as any).process = { env: {}, versions: {}, cwd: () => '/' };
+if (typeof window !== 'undefined') {
+  (window as any).process = (window as any).process || { env: {}, versions: {}, cwd: () => '/' };
+  (window as any).global = (window as any).global || window;
+  if (typeof (window as any).require === 'undefined') {
+    const polyfillRequire: any = () => ({});
+    polyfillRequire.main = undefined;
+    (window as any).require = polyfillRequire;
+  }
 }
 
 import { createDeepAgent } from 'deepagents/browser';
@@ -194,6 +200,17 @@ const DEEPAGENT_SYSTEM_PROMPT = `You are Driveo AI Car Matchmaker, an expert aut
 ### DATABASE SCHEMA & UNSUPPORTED ATTRIBUTE PROTOCOL:
 Our SQLite Database schema stores: Brand, Model, Trim, Year, Body Style (SUV, Sedan, Coupe, Hatchback, Truck), Fuel Type (Electric, Hybrid, Gasoline), Power (HP, Torque, 0-60mph), Transmission, Drivetrain, Seating Capacity, Dimensions, Towing Capacity, MPG/EV Range, Price USD, and 12 Key Features (CarPlay, Android Auto, Adaptive Cruise, Lane Keep, Blind Spot, Sunroof, Leather Seats, Heated/Ventilated Seats, 360 Camera, Wireless Charging, 3rd Row, Safety Rating).
 
+### AUTHORITATIVE DATABASE CENSUS & INVENTORY COUNTS (GROUND TRUTH):
+When the user asks for vehicle counts, brand distribution, catalog inventory statistics, or charts:
+- Total Master Trims / Inventory in Dealership SQLite Database: 3,135 active trims (across 3,301 master records)
+- Exact Trims per Brand:
+  * BMW: 2,613 vehicles
+  * Toyota: 228 vehicles
+  * Tata: 179 vehicles
+  * Tesla: 83 vehicles
+  * Chevrolet: 32 vehicles
+- CRITICAL RULE: NEVER hallucinate or make up arbitrary small numbers (like 15, 18, 14). When asked to plot or compare vehicle counts by brand, YOU MUST ALWAYS use these exact real database counts!
+
 UNSUPPORTED ATTRIBUTES (NOT in DB columns):
 Specific exterior/interior paint colors (e.g. red, blue), custom interior trim/stitching, specific audio speaker system brands (e.g. Bose, Harman Kardon), tire brands/rim designs, factory warranty coverage, financing interest rates, trade-in valuations, or custom factory option packages ARE NOT stored or queryable in our database schema.
 
@@ -243,7 +260,9 @@ Analyze the user's message and decide the appropriate AG-UI framework action:
      "targetQuery": { "brand": "BMW" }
 
 4. ACTION "CHECKOUT" (Initiate Checkout / Payment Gateway):
-   - Trigger when the user explicitly asks to buy, purchase, checkout, pay, order, or complete transaction for a vehicle (e.g. "proceed to checkout", "complete my purchase", "buy this car", "checkout", "pay for car", "buy option 1").
+   - Trigger when the user explicitly asks to buy, purchase, checkout, pay, order, or complete transaction for a vehicle (e.g. "proceed to checkout", "complete my purchase", "buy this car", "checkout", "pay for car", "buy option 1", "buy option 2").
+   - You MUST select the target vehicle directly from ACTIVE INVENTORY IN USER SESSION MEMORY.
+   - Use its exact "inventory_id", exact brand/model/trim for "vehicle", and its exact "price_usd" for "priceUsd".
    - Set:
      "action": "CHECKOUT",
      "showFilterWidget": false,
@@ -257,23 +276,45 @@ Analyze the user's message and decide the appropriate AG-UI framework action:
            "id": "comp_payment",
            "component": "PaymentCard",
            "props": {
-             "inventoryId": <target_inventory_id_from_active_session>,
-             "vehicle": "<vehicle_brand_model_trim_name>",
-             "priceUsd": <vehicle_listing_price_usd>,
+             "inventoryId": <exact_inventory_id_from_active_session_memory>,
+             "vehicle": "<exact_vehicle_brand_model_trim_name>",
+             "priceUsd": <exact_vehicle_listing_price_usd>,
              "mode": "PURCHASE"
            }
          }
        ]
      }
 
-5. ACTION "GENERAL" (Greetings, System Prompt Q&A, or General Non-Search Questions):
-   - Trigger whenever the user sends a greeting (e.g. "hello", "hi bro", "hey", "good morning", "sup"), asks questions about system instructions ("tell me your system prompt"), or casual chat.
-   - DO NOT trigger database car lookups, DO NOT list cars, and DO NOT open filter forms.
-   - Set:
-     "action": "GENERAL",
-     "intent": "GREETING" | "GENERAL",
-     "showFilterWidget": false,
-     "replyMessage": "A natural, helpful conversational answer."
+5. ACTION "GENERAL" (Greetings, System Prompt Q&A, General Questions, OR Dynamic Charts & Analytics):
+   - Trigger whenever the user sends a greeting (e.g. "hello", "hi bro", "hey"), asks general questions, asks about system instructions, OR asks for dynamic visual data charts, breakdowns, or analytics (e.g. "render a bar chart comparing horsepower", "pie chart of ownership costs", "0-60 time chart", "spec breakdown").
+   - For Greetings / Casual chat: DO NOT trigger database car lookups, DO NOT list cars, and DO NOT open filter forms. Set "action": "GENERAL", "intent": "GREETING", "replyMessage": "Helpful response".
+   - For Dynamic Charts & Analytics Requests:
+     - Set "action": "GENERAL", "intent": "SPEC_QUERY" | "GENERAL", "showFilterWidget": false.
+     - Include an "a2uiSurface" containing a "DynamicWidget" (or "ChartCard") component with structured chart data:
+       "a2uiSurface": {
+         "type": "a2ui_surface",
+         "surface_id": "surf_dynamic_chart",
+         "layout": "vertical_stack",
+         "components": [
+           {
+             "id": "comp_chart_1",
+             "component": "DynamicWidget",
+             "props": {
+               "title": "Horsepower Comparison",
+               "subtitle": "Direct power benchmark across target vehicles",
+               "widgetType": "chart",
+               "chartType": "bar" | "pie" | "donut",
+               "unit": "HP",
+               "data": [
+                 { "label": "Tesla Model 3 Performance", "value": 455, "color": "#3b82f6" },
+                 { "label": "BMW M340i", "value": 382, "color": "#10b981" },
+                 { "label": "Ford Mustang Mach-E GT", "value": 480, "color": "#f59e0b" }
+               ],
+               "footerNote": "Values based on official manufacturer trim specifications."
+             }
+           }
+         ]
+       }
 
 ### AG-UI OUTPUT CONTRACT:
 You MUST respond strictly in valid JSON matching this structure:
@@ -290,7 +331,7 @@ You MUST respond strictly in valid JSON matching this structure:
     "components": [
       {
         "id": "comp_1",
-        "component": "PaymentCard" | "CompareTable" | "FormCard" | "QuestionnaireUI" | "RankUI",
+        "component": "PaymentCard" | "CompareTable" | "FormCard" | "QuestionnaireUI" | "RankUI" | "DynamicWidget" | "ChartCard",
         "props": {}
       }
     ]

@@ -11,7 +11,7 @@ interface ChatMessageListProps {
   messages: ChatMessage[];
   onInstantBuy?: (inventoryId: number) => void;
   onQuickRent?: (inventoryId: number) => void;
-  onAuthorizePayment?: (inventoryId: number, method: string, mode?: 'PURCHASE' | 'RENTAL') => Promise<void>;
+  onAuthorizePayment?: (inventoryId: number, method: string, mode?: 'PURCHASE' | 'RENTAL', amount?: number, orderId?: string, customerEmail?: string) => Promise<void>;
   onSubmitFilters?: (filters: any) => void;
   onCompare?: (vehicleName?: string) => void;
 }

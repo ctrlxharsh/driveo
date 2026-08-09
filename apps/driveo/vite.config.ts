@@ -6,7 +6,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   define: {
     'process.env': {},
-    'process.versions': {}
+    'process.versions': {},
+    'require.main': 'undefined',
+    'global': 'globalThis'
   },
   server: {
     port: 5173,

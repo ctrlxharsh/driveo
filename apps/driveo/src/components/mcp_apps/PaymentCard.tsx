@@ -7,7 +7,7 @@ import { getCarImageUrl } from '../../lib/carImages';
 import { callDealershipTool } from '../../lib/mcp-client';
 
 interface PaymentCardComponentProps extends PaymentCardProps {
-  onAuthorizePayment?: (method: string, sessionId?: string, mode?: 'PURCHASE' | 'RENTAL') => Promise<void>;
+  onAuthorizePayment?: (method: string, sessionId?: string, mode?: 'PURCHASE' | 'RENTAL', totalAmount?: number, orderId?: string, customerEmail?: string) => Promise<void>;
 }
 
 export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
@@ -27,7 +27,48 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
   const paymentVault = loadPaymentVault();
   const isAutoPayActive = paymentVault.autoPayEnabled && paymentVault.userConfirmationAgreed;
 
-  const displayImageUrl = getCarImageUrl(vehicle, primaryImageUrl);
+  const [liveVehicle, setLiveVehicle] = useState({
+    priceUsd: priceUsd || 35000,
+    vehicle: vehicle || 'Vehicle',
+    vin: vin || 'VERIFIED',
+    primaryImageUrl: primaryImageUrl,
+    rentalDailyRateUsd: rentalDailyRateUsd || 119
+  });
+
+  React.useEffect(() => {
+    if (priceUsd) {
+      setLiveVehicle((prev) => ({
+        ...prev,
+        priceUsd: priceUsd,
+        vehicle: vehicle || prev.vehicle,
+        vin: vin || prev.vin,
+        primaryImageUrl: primaryImageUrl || prev.primaryImageUrl,
+        rentalDailyRateUsd: rentalDailyRateUsd || prev.rentalDailyRateUsd
+      }));
+    }
+    if (inventoryId) {
+      callDealershipTool<{ car: any }>('get_car_by_id', { inventory_id: inventoryId })
+        .then((res) => {
+          if (res?.car) {
+            const c = res.car;
+            const title = `${c.model_year || ''} ${c.brand_name || ''} ${c.model_name || ''} ${c.trim_name || ''}`.trim();
+            setLiveVehicle({
+              priceUsd: c.listing_price_usd || priceUsd || 35000,
+              vehicle: title || vehicle || 'Vehicle',
+              vin: c.vin || vin || 'VERIFIED',
+              primaryImageUrl: c.primary_image_url || primaryImageUrl,
+              rentalDailyRateUsd: c.rental_daily_rate_usd || rentalDailyRateUsd || 119
+            });
+          }
+        })
+        .catch((e) => console.warn('[PaymentCard] Live sync error:', e));
+    }
+  }, [inventoryId, priceUsd, vehicle, vin, primaryImageUrl, rentalDailyRateUsd]);
+
+  const activePrice = liveVehicle.priceUsd;
+  const activeVehicle = liveVehicle.vehicle;
+  const activeVin = liveVehicle.vin;
+  const displayImageUrl = getCarImageUrl(activeVehicle, liveVehicle.primaryImageUrl);
 
   const [currentStep, setCurrentStep] = useState<'summary' | 'payment' | 'otp' | 'success'>('summary');
   const [selectedMethod, setSelectedMethod] = useState<string>(paymentVault.defaultPaymentMethod === 'ACH_TRANSFER' ? 'NET_BANKING' : 'CARD');
@@ -41,6 +82,7 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
   const [confirmAutoPay, setConfirmAutoPay] = useState(isAutoPayActive);
   const [vpa, setVpa] = useState('sarahchen@okaxis');
   const [selectedBank, setSelectedBank] = useState('HDFC Bank');
+  const [emiTenure, setEmiTenure] = useState<number>(12);
   const [otpDigits, setOtpDigits] = useState(['1', '2', '3', '4', '5', '6']);
   const [error, setError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<any>(null);
@@ -48,10 +90,10 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
 
   // Compute live total for rental or purchase
   const days = Math.max(1, selectedDays);
-  const rentalDailyRate = rentalDailyRateUsd || 75;
+  const rentalDailyRate = liveVehicle.rentalDailyRateUsd || 75;
   const rentalSubtotal = rentalDailyRate * days;
-  const processingFee = Math.round((priceUsd || 35000) * 0.015);
-  const purchaseTotal = (priceUsd || 35000) + processingFee + 299 + 149;
+  const processingFee = Math.round((activePrice || 35000) * 0.015);
+  const purchaseTotal = (activePrice || 35000) + processingFee + 299 + 149;
   const currentInsuranceAddon = includeInsurance ? days * 15 : 0;
   const rentalTotal = rentalSubtotal + (securityDepositUsd || 500) + currentInsuranceAddon + 15;
   const currentTotal = mode === 'RENTAL' ? rentalTotal : purchaseTotal;
@@ -209,14 +251,15 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
         order_id: orderRef,
         transaction_id: txId,
         certificate_id: certId,
-        vin: vin || 'WBA3A5C50DF12345',
+        vin: activeVin || vin || 'WBA3A5C50DF12345',
         customer_email: custEmail,
+        amount_settled: currentTotal,
         message: `Payment authorized and settled! Confirmation emails dispatched to ${custEmail} & Dealership.`
       };
 
       setSuccessData(settleData);
       setCurrentStep('success');
-      onAuthorizePayment?.(selectedMethod, gatewaySessionId || orderRef, mode);
+      onAuthorizePayment?.(selectedMethod, orderRef, mode, currentTotal, orderRef, custEmail);
     } catch (err: any) {
       setError(err.message || 'Payment settlement error');
     } finally {
@@ -248,7 +291,7 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
           <div className="text-lg font-black text-blue-600 font-display">
             ${currentTotal.toLocaleString()}
           </div>
-          <div className="text-[10px] text-slate-400 font-mono">VIN: {vin || 'VERIFIED'}</div>
+          <div className="text-[10px] text-slate-400 font-mono">VIN: {activeVin || 'VERIFIED'}</div>
         </div>
       </div>
 
@@ -259,15 +302,15 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
             <div className="w-12 h-12 rounded-lg bg-slate-200 overflow-hidden flex items-center justify-center font-bold text-xl text-slate-500 shrink-0">
               <img
                 src={displayImageUrl}
-                alt={vehicle || 'Vehicle'}
+                alt={activeVehicle || 'Vehicle'}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = getCarImageUrl(vehicle, undefined);
+                  (e.target as HTMLImageElement).src = getCarImageUrl(activeVehicle, undefined);
                 }}
               />
             </div>
             <div>
-              <div className="font-bold text-slate-900 text-xs font-display">{vehicle}</div>
+              <div className="font-bold text-slate-900 text-xs font-display">{activeVehicle}</div>
               <div className="text-[11px] text-slate-500 font-mono">Verified Showroom Unit #{inventoryId}</div>
             </div>
           </div>
@@ -320,7 +363,7 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
                 </div>
 
                 <div className="flex justify-between text-slate-600">
-                  <span>Rental Subtotal ({days} {days === 1 ? 'day' : 'days'} @ ${rentalDailyRateUsd}/day)</span>
+                  <span>Rental Subtotal ({days} {days === 1 ? 'day' : 'days'} @ ${rentalDailyRate}/day)</span>
                   <span className="font-mono font-semibold text-slate-900">${rentalSubtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
@@ -348,7 +391,7 @@ export const PaymentCard: React.FC<PaymentCardComponentProps> = ({
               <>
                 <div className="flex justify-between text-slate-600">
                   <span>Vehicle Benchmark Purchase Price</span>
-                  <span className="font-mono font-semibold text-slate-900">${priceUsd.toLocaleString()}</span>
+                  <span className="font-mono font-semibold text-slate-900">${activePrice.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Processing Fee (1.5% Escrow & Verification)</span>

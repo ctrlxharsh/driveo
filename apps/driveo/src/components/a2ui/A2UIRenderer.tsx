@@ -16,12 +16,13 @@ import { FormCard } from '../mcp_apps/FormCard';
 import { PaymentCard } from '../mcp_apps/PaymentCard';
 import { TitleCertificate } from '../mcp_apps/TitleCertificate';
 import { BrandGrid } from '../mcp_apps/BrandGrid';
+import { DynamicWidget } from './DynamicWidget';
 
 interface A2UIRendererProps {
   surface?: A2UISurfacePayload;
   onInstantBuy?: (inventoryId: number) => void;
   onQuickRent?: (inventoryId: number) => void;
-  onAuthorizePayment?: (inventoryId: number, method: string, mode?: 'PURCHASE' | 'RENTAL') => Promise<void>;
+  onAuthorizePayment?: (inventoryId: number, method: string, mode?: 'PURCHASE' | 'RENTAL', amount?: number, orderId?: string, customerEmail?: string) => Promise<void>;
   onSubmitFilters?: (filters: any) => void;
   onCompare?: (vehicleName?: string) => void;
   onAnswersChange?: (answers: any) => void;
@@ -107,8 +108,15 @@ export const A2UIRenderer: React.FC<A2UIRendererProps> = ({
           <PaymentCard
             key={node.id}
             {...(node.props as any)}
-            onAuthorizePayment={(method, _sessId, pMode) =>
-              onAuthorizePayment?.(node.props.inventoryId, method, pMode || node.props.mode) || Promise.resolve()
+            onAuthorizePayment={(method, _sessId, pMode, amount, orderId, custEmail) =>
+              onAuthorizePayment?.(
+                node.props.inventoryId,
+                method,
+                pMode || node.props.mode,
+                amount,
+                orderId,
+                custEmail
+              ) || Promise.resolve()
             }
           />
         );
@@ -125,6 +133,9 @@ export const A2UIRenderer: React.FC<A2UIRendererProps> = ({
         );
       case 'TitleCertificate':
         return <TitleCertificate key={node.id} {...(node.props as any)} />;
+      case 'DynamicWidget':
+      case 'ChartCard':
+        return <DynamicWidget key={node.id} {...(node.props as any)} />;
       default:
         return null;
     }

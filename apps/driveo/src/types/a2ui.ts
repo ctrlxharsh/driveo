@@ -15,7 +15,9 @@ export type A2UIComponentType =
   | 'BrandGrid'
   | 'BrandCard'
   | 'QuestionnaireUI'
-  | 'RankUI';
+  | 'RankUI'
+  | 'DynamicWidget'
+  | 'ChartCard';
 
 export interface ChoiceQuestionOption {
   id: string;
@@ -251,4 +253,24 @@ export interface RankUIProps {
   };
   items: RankItem[];
   initialCompare?: boolean;
+}
+
+export interface DynamicWidgetDataItem {
+  label: string;
+  value: number | string;
+  formattedValue?: string;
+  color?: string;
+  description?: string;
+  unit?: string;
+}
+
+export interface DynamicWidgetProps {
+  title: string;
+  subtitle?: string;
+  widgetType?: 'chart' | 'stat_grid' | 'breakdown' | 'table';
+  chartType?: 'bar' | 'pie' | 'donut' | 'line';
+  data: DynamicWidgetDataItem[];
+  unit?: string;
+  footerNote?: string;
+  highlightIndex?: number;
 }

@@ -23,6 +23,7 @@ import { ReasoningStepper } from './components/a2ui/ReasoningStepper';
 import { A2UISurfacePayload, A2UIComponentNode, RankItem, CarCardProps, ChoiceQuestion } from './types/a2ui';
 import { CopilotKit } from '@copilotkit/react-core';
 import { CopilotChatSidebar } from './components/chat/CopilotChatSidebar';
+import { CopilotActionHooks } from './components/chat/CopilotActionHooks';
 import { validateInputGuardrail, validateOutputGuardrail } from './lib/guardrails';
 import { GuardrailBadge } from './components/chat/GuardrailBadge';
 import { ChatMessage } from './types/chat';
@@ -804,6 +805,27 @@ export function App() {
       // LLM-Driven A2UI Surface Payload (prefer agentRes.a2uiSurface directly if returned by LLM, or construct for action === 'CHECKOUT')
       if (agentRes.a2uiSurface && Array.isArray((agentRes.a2uiSurface as any).components) && (agentRes.a2uiSurface as any).components.length > 0) {
         a2uiSurface = agentRes.a2uiSurface as any;
+        const candidates = sessionMemoryRef.current.candidateCars || [];
+        for (const comp of (a2uiSurface.components || [])) {
+          if (comp.component === 'PaymentCard') {
+            let matched = candidates.find((c: any) => (c.inventory_id || c.inventoryId) === comp.props?.inventoryId);
+            if (!matched && candidates.length > 0) {
+              matched = candidates[0];
+            }
+            if (matched) {
+              const carName = `${matched.model_year || ''} ${matched.brand_name || matched.brand || ''} ${matched.model_name || matched.model || ''} ${matched.trim_name || matched.trimName || ''}`.trim();
+              comp.props = {
+                ...comp.props,
+                inventoryId: matched.inventory_id || matched.inventoryId || comp.props.inventoryId,
+                vehicle: carName || comp.props.vehicle,
+                primaryImageUrl: matched.primary_image_url || matched.primaryImageUrl || comp.props.primaryImageUrl,
+                priceUsd: matched.listing_price_usd || matched.priceUsd || comp.props.priceUsd,
+                rentalDailyRateUsd: matched.rental_daily_rate_usd || matched.rentalDailyRateUsd || comp.props.rentalDailyRateUsd,
+                vin: matched.vin || comp.props.vin
+              };
+            }
+          }
+        }
       } else if (action === 'CHECKOUT') {
         try {
           let targetCar = (sessionMemoryRef.current.candidateCars || [])[0];
@@ -1280,6 +1302,9 @@ function extractFilterUpdatesFromAnswers(
 
   return (
     <CopilotKit runtimeUrl="/api/copilotkit" showDevConsole={false}>
+      {/* CopilotKit Generative UI Action Hooks */}
+      <CopilotActionHooks />
+
       <div className="h-screen w-screen flex flex-row bg-[#FAFAFC] text-slate-900 font-sans overflow-hidden">
         
         {/* CopilotKit Left Sidebar */}
@@ -1453,12 +1478,12 @@ function extractFilterUpdatesFromAnswers(
                       onSubmitFilters={handleApplyFilters}
                       onInstantBuy={(id) => handleFindCarAndCheckout(id, 'BUY')}
                       onQuickRent={(id) => handleFindCarAndCheckout(id, 'RENT')}
-                      onAuthorizePayment={async (inventoryId, method, mode) => {
+                      onAuthorizePayment={async (inventoryId, method, mode, amount, orderId, customerEmail) => {
                         handlePaymentSuccess({
-                          order_id: `ORD-${Date.now()}`,
-                          amount_paid: mode === 'RENTAL' ? 850 : 55000,
+                          order_id: orderId || `ORD-${Date.now()}`,
+                          amount_paid: amount || (mode === 'RENTAL' ? 850 : 55000),
                           transaction_type: mode || 'PURCHASE',
-                          customer_email: user?.email || 'harsh.awasthik@gmail.com'
+                          customer_email: customerEmail || user?.email || 'harsh.awasthik@gmail.com'
                         });
                       }}
                       onCompare={(vName) => handleSendMessage(vName ? `Compare specs for ${vName}` : 'Compare top vehicles in detail')}
@@ -1523,12 +1548,12 @@ function extractFilterUpdatesFromAnswers(
                       priceUsd={msg.widgetData.car?.listing_price_usd || msg.widgetData.car?.priceUsd || 55000}
                       rentalDailyRateUsd={msg.widgetData.car?.rental_daily_rate_usd || msg.widgetData.car?.rentalDailyRateUsd || 85}
                       mode={msg.widgetData.mode === 'RENT' ? 'RENTAL' : 'PURCHASE'}
-                      onAuthorizePayment={async (inventoryId, method, pMode) => {
+                      onAuthorizePayment={async (method, sessId, pMode, amount, orderId, custEmail) => {
                         handlePaymentSuccess({
-                          order_id: `ORD-${Date.now()}`,
-                          amount_paid: (pMode || msg.widgetData.mode) === 'RENT' || (pMode || msg.widgetData.mode) === 'RENTAL' ? 850 : (msg.widgetData.car?.listing_price_usd || 55000),
+                          order_id: orderId || sessId || `ORD-${Date.now()}`,
+                          amount_paid: amount || ((pMode || msg.widgetData.mode) === 'RENT' || (pMode || msg.widgetData.mode) === 'RENTAL' ? 850 : (msg.widgetData.car?.listing_price_usd || 55000)),
                           transaction_type: pMode || msg.widgetData.mode || 'PURCHASE',
-                          customer_email: user?.email || 'harsh.awasthik@gmail.com'
+                          customer_email: custEmail || user?.email || 'harsh.awasthik@gmail.com'
                         });
                       }}
                     />

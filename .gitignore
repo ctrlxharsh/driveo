@@ -86,6 +86,10 @@ htmlcov/
 *.db-shm
 *.db-wal
 
+# Allow tracked sqlite databases
+!apps/cardealer/car_database.sqlite
+!services/car-scraper/car_database.sqlite
+
 
 # ==========================================
 # Temp Files, Dumps & Large Exports

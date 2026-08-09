@@ -4,19 +4,35 @@ Exposes standard MCP tools for LLMs/AI agents to query car_database.sqlite
 """
 
 import os
+import sys
 import json
 import sqlite3
 from typing import Dict, Any, List, Optional
+from fastmcp import FastMCP
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.getenv('DB_PATH') or os.path.join(BASE_DIR, 'car_database.sqlite')
+
+def resolve_db_path() -> str:
+    env_db = os.getenv('DB_PATH')
+    if env_db and os.path.exists(env_db):
+        return env_db
+    local_db = os.path.join(BASE_DIR, 'car_database.sqlite')
+    if os.path.exists(local_db):
+        return local_db
+    cardealer_db = os.path.abspath(os.path.join(BASE_DIR, '..', '..', 'apps', 'cardealer', 'car_database.sqlite'))
+    if os.path.exists(cardealer_db):
+        return cardealer_db
+    return env_db or local_db
+
+mcp = FastMCP("Car Catalog MCP Server")
 
 def get_db_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(resolve_db_path())
     conn.row_factory = sqlite3.Row
     return conn
 
 # Tool 1: search_cars
+@mcp.tool()
 def search_cars(
     min_price_usd: Optional[float] = None,
     max_price_usd: Optional[float] = None,
@@ -94,6 +110,7 @@ def search_cars(
     return results
 
 # Tool 2: recommend_by_persona
+@mcp.tool()
 def recommend_by_persona(
     persona: str,
     max_budget_usd: float,
@@ -142,6 +159,7 @@ def recommend_by_persona(
     return results
 
 # Tool 3: compare_vehicles
+@mcp.tool()
 def compare_vehicles(trim_ids: List[int]) -> List[Dict[str, Any]]:
     """
     Provides side-by-side comparison of 2 or more vehicle trims.
@@ -175,6 +193,7 @@ def compare_vehicles(trim_ids: List[int]) -> List[Dict[str, Any]]:
     return results
 
 # Tool 4: get_dealership_inventory
+@mcp.tool()
 def get_dealership_inventory(
     condition: Optional[str] = None,
     max_price_usd: Optional[float] = None,
@@ -219,16 +238,19 @@ def get_dealership_inventory(
     return results
 
 if __name__ == '__main__':
-    print("Testing MCP Car Server Tools...")
-    
-    print("\n1. Search Hybrid Cars under $45,000 USD:")
-    hybrids = search_cars(fuel_types=['Hybrid', 'Plug-in Hybrid'], max_price_usd=45000, limit=2)
-    print(json.dumps(hybrids, indent=2))
-    
-    print("\n2. AI Recommendation for 'family_friendly' persona under $50,000 USD:")
-    family = recommend_by_persona('family_friendly', max_budget_usd=50000, limit=2)
-    print(json.dumps(family, indent=2))
-    
-    print("\n3. Dealership In-Stock Pre-Owned Inventory:")
-    inventory = get_dealership_inventory(condition='CERTIFIED_PRE_OWNED', limit=2)
-    print(json.dumps(inventory, indent=2))
+    if '--test' in sys.argv:
+        print("Testing MCP Car Server Tools...")
+        print("\n1. Search Hybrid Cars under $45,000 USD:")
+        hybrids = search_cars(fuel_types=['Hybrid', 'Plug-in Hybrid'], max_price_usd=45000, limit=2)
+        print(json.dumps(hybrids, indent=2))
+        
+        print("\n2. AI Recommendation for 'family_friendly' persona under $50,000 USD:")
+        family = recommend_by_persona('family_friendly', max_budget_usd=50000, limit=2)
+        print(json.dumps(family, indent=2))
+        
+        print("\n3. Dealership In-Stock Pre-Owned Inventory:")
+        inventory = get_dealership_inventory(condition='CERTIFIED_PRE_OWNED', limit=2)
+        print(json.dumps(inventory, indent=2))
+    else:
+        mcp.run()
+

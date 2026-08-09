@@ -12,6 +12,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      window.process = window.process || { env: {}, versions: {}, cwd: function() { return '/'; } };
+      window.global = window.global || window;
+      if (typeof window.require === 'undefined') {
+        window.require = function() { return {}; };
+        window.require.main = undefined;
+      }
+    </script>
   </head>
   <body class="bg-[#FAFAFC] text-slate-900 font-sans antialiased min-h-screen selection:bg-blue-600 selection:text-white">
     <div id="root"></div>

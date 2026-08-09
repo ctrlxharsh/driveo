@@ -1,9 +1,10 @@
 import { createAuthClient } from 'better-auth/react';
 
-const AUTH_API_URL = 'http://localhost:4000/api/auth';
+const MCP_SERVER_URL = (import.meta as any).env?.VITE_MCP_SERVER_URL || 'http://localhost:4000';
+const AUTH_API_URL = `${MCP_SERVER_URL}/api/auth`;
 
 export const authClient = createAuthClient({
-  baseURL: 'http://localhost:4000'
+  baseURL: MCP_SERVER_URL
 });
 
 export interface UserAccount {

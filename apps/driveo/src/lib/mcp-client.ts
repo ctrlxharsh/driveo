@@ -1,6 +1,6 @@
 import { getLangfuseClient } from './observability';
 
-const MCP_SERVER_URL = 'http://localhost:4000';
+const MCP_SERVER_URL = (import.meta as any).env?.VITE_MCP_SERVER_URL || 'http://localhost:4000';
 
 export interface FilterArgs {
   transaction_type?: 'BUY' | 'RENT' | string;

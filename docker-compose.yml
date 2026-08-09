@@ -53,6 +53,8 @@ services:
       context: ./apps/cardealer
       dockerfile: Dockerfile.fastmcp
     container_name: amulate-fastmcp-servers
+    stdin_open: true
+    tty: true
     volumes:
       - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
     environment:
@@ -67,6 +69,8 @@ services:
       context: ./services/car-scraper
       dockerfile: Dockerfile
     container_name: amulate-car-scraper
+    stdin_open: true
+    tty: true
     volumes:
       - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
     environment:

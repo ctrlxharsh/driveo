@@ -2,7 +2,16 @@ import { DatabaseSync } from 'node:sqlite';
 import path from 'path';
 import fs from 'fs';
 
-const dbPath = path.resolve(process.cwd(), 'car_database.sqlite');
+function resolveDbPath(): string {
+  if (process.env.DB_PATH && fs.existsSync(process.env.DB_PATH)) {
+    return process.env.DB_PATH;
+  }
+  const cwdDb = path.resolve(process.cwd(), 'car_database.sqlite');
+  if (fs.existsSync(cwdDb)) return cwdDb;
+  const parentDb = path.resolve(process.cwd(), '..', '..', 'services', 'car-scraper', 'car_database.sqlite');
+  if (fs.existsSync(parentDb)) return parentDb;
+  return process.env.DB_PATH || cwdDb;
+}
 
 let dbInstance: DatabaseSync | null = null;
 
@@ -59,14 +68,15 @@ function wrapDb(db: DatabaseSync): DatabaseSync {
 
 export function getDb(): DatabaseSync {
   if (!dbInstance) {
-    if (!fs.existsSync(dbPath)) {
+    const targetPath = resolveDbPath();
+    if (!fs.existsSync(targetPath)) {
       const parentPath = path.resolve(process.cwd(), '..', '..', 'services', 'car-scraper', 'car_database.sqlite');
       if (fs.existsSync(parentPath)) {
-        fs.copyFileSync(parentPath, dbPath);
+        fs.copyFileSync(parentPath, targetPath);
       }
     }
 
-    const rawDb = new DatabaseSync(dbPath);
+    const rawDb = new DatabaseSync(targetPath);
     initDb(rawDb);
     dbInstance = wrapDb(rawDb);
   }
