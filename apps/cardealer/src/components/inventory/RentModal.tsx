@@ -1,0 +1,4 @@
+import BuyModal from './BuyModal';
+
+export default BuyModal;
+export { BuyModal as RentModal };

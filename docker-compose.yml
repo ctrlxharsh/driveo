@@ -1,0 +1,76 @@
+name: amulate-platform
+
+services:
+  # 1. CarDealer Next.js Web App & Admin Marketplace Portal
+  cardealer:
+    build:
+      context: ./apps/cardealer
+      dockerfile: Dockerfile
+    container_name: amulate-cardealer
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
+    environment:
+      - PORT=3000
+      - DB_PATH=/app/car_database.sqlite
+    restart: unless-stopped
+
+  # 2. Node/TS MCP Apps & Better-Auth Server
+  cardealer-mcp-app-server:
+    build:
+      context: ./apps/cardealer/mcp-app-server
+      dockerfile: Dockerfile
+    container_name: amulate-cardealer-mcp-app-server
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
+    environment:
+      - PORT=4000
+      - DB_PATH=/app/car_database.sqlite
+    depends_on:
+      - cardealer
+    restart: unless-stopped
+
+  # 3. Driveo AI Conversational Vehicle Matchmaker UI
+  driveo:
+    build:
+      context: ./apps/driveo
+      dockerfile: Dockerfile
+    container_name: amulate-driveo
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_MCP_SERVER_URL=http://localhost:4000
+    depends_on:
+      - cardealer-mcp-app-server
+    restart: unless-stopped
+
+  # 4. FastMCP Python Brand & Payment Server Cluster (BMW, Tesla, Ford, Toyota, Chevrolet, Tata, Payment)
+  fastmcp-servers:
+    build:
+      context: ./apps/cardealer
+      dockerfile: Dockerfile.fastmcp
+    container_name: amulate-fastmcp-servers
+    volumes:
+      - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
+    environment:
+      - DB_PATH=/app/car_database.sqlite
+    depends_on:
+      - cardealer
+    restart: unless-stopped
+
+  # 5. Car Scraper Data Pipeline & Python FastMCP Catalog Server
+  car-scraper:
+    build:
+      context: ./services/car-scraper
+      dockerfile: Dockerfile
+    container_name: amulate-car-scraper
+    volumes:
+      - ./apps/cardealer/car_database.sqlite:/app/car_database.sqlite
+    environment:
+      - DB_PATH=/app/car_database.sqlite
+    depends_on:
+      - cardealer
+    restart: unless-stopped
