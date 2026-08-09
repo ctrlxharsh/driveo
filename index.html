@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amulate Monorepo — GitHub & Notion Style Documentation</title>
-  <meta name="description" content="Official documentation for Amulate: Driveo AI Matchmaker, CarDealer.com Marketplace, and FastMCP Cluster.">
+  <title>Driveo Monorepo — GitHub & Notion Style Documentation</title>
+  <meta name="description" content="Official documentation for Driveo Monorepo: Driveo AI Matchmaker, CarDealer.com Marketplace, and FastMCP Cluster.">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -500,8 +500,10 @@
   <div class="notion-wrapper">
     
     <!-- Page Header Icon & Title -->
-    <div class="notion-page-icon">🚗</div>
-    <h1 class="notion-title">Amulate Monorepo Documentation</h1>
+    <div class="notion-page-icon">
+      <img src="assets/driveo-logo.png" alt="Driveo Logo" style="height: 64px; width: auto; border-radius: 12px; display: block; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+    </div>
+    <h1 class="notion-title">Driveo Monorepo Documentation</h1>
 
     <!-- Notion Metadata Table -->
     <div class="notion-properties">
@@ -555,13 +557,13 @@
     <!-- Section 1: Overview & Monorepo Pillars -->
     <h2 class="notion-h2"><i class="fa-solid fa-sitemap" style="color: #0969da;"></i> Monorepo Pillars Overview</h2>
     <p style="color: var(--text-muted); margin-bottom: 20px;">
-      The Amulate platform combines three specialized micro-applications into a unified autonomous automotive purchasing network:
+      The Driveo monorepo platform combines three specialized micro-applications into a unified autonomous automotive purchasing network:
     </p>
 
     <div class="notion-columns">
       <!-- Driveo Card -->
       <div class="notion-card">
-        <div class="card-icon" style="color: #8250df;"><i class="fa-solid fa-robot"></i></div>
+        <img src="assets/driveo-logo.png" alt="Driveo AI Agent" style="height: 38px; width: auto; border-radius: 8px; margin-bottom: 12px; display: block;">
         <div class="card-title">Driveo AI Purchasing Agent</div>
         <div class="card-text">
           React 19 & Vite conversational UI powered by CopilotKit and Better-Auth. Features in-chat 1-click buy & rental checkout streams.
@@ -570,7 +572,7 @@
 
       <!-- CarDealer Card -->
       <div class="notion-card">
-        <div class="card-icon" style="color: #0969da;"><i class="fa-solid fa-store"></i></div>
+        <img src="assets/cardealer-logo.png" alt="CarDealer.com" style="height: 38px; width: auto; border-radius: 8px; margin-bottom: 12px; display: block;">
         <div class="card-title">CarDealer.com Marketplace</div>
         <div class="card-text">
           Next.js 15 App Router marketplace & embedded Node/TS MCP server running on high-speed native <code>node:sqlite</code> database.
@@ -579,7 +581,10 @@
 
       <!-- FastMCP Card -->
       <div class="card-pillar notion-card">
-        <div class="card-icon" style="color: #1a7f37;"><i class="fa-solid fa-server"></i></div>
+        <div style="font-size: 2rem; color: #3776ab; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-brands fa-python"></i>
+          <span style="font-size: 0.85rem; font-weight: 700; background: #dafbe1; color: #1a7f37; padding: 2px 8px; border-radius: 12px; font-family: var(--font-sans);">FastMCP</span>
+        </div>
         <div class="card-title">FastMCP Python Catalog</div>
         <div class="card-text">
           Python 3.11 data pipeline and brand-scoped FastMCP servers (BMW, Tesla, Ford, Toyota, Chevrolet, Tata, Payment).
