@@ -9,6 +9,8 @@ import { FilterFormWidget } from './components/FilterFormWidget';
 import { CarCardWidget, CarItem } from './components/CarCardWidget';
 import { PaymentGatewayWidget } from './components/PaymentGatewayWidget';
 import { BrandGrid } from './components/mcp_apps/BrandGrid';
+import { FormCard } from './components/mcp_apps/FormCard';
+import { PaymentCard } from './components/mcp_apps/PaymentCard';
 import { loadApiVault, saveApiVault, ApiKeyVault } from './lib/keystore';
 import { getStoredUser, UserAccount } from './lib/auth';
 import { loadPaymentVault, PaymentVault } from './lib/paymentVault';
@@ -430,7 +432,7 @@ export function App() {
     const successMsg: ChatMessage = {
       id: `pay_success_${Date.now()}`,
       sender: 'agent',
-      text: `🎉 **Payment Completed Successfully!**\n\n- **Order Reference**: \`${resData.order_id || 'ORD-COMPLETED'}\`\n- **Amount Paid**: $${resData.amount_paid?.toLocaleString() || 'N/A'}\n- **Transaction Mode**: ${resData.transaction_type || 'COMPLETED'}\n- **Confirmation Email**: ${resData.customer_email || user?.email || 'N/A'}\n\n🔒 **Chat Finalized**: Payment for this vehicle transaction is complete. No further chats can be sent to the application for this order session.`,
+      text: `🎉 **Payment Completed Successfully!**\n\n- **Order Reference**: \`${resData.order_id || 'ORD-COMPLETED'}\`\n- **Amount Paid**: $${resData.amount_paid?.toLocaleString() || 'N/A'}\n- **Transaction Mode**: ${resData.transaction_type || 'COMPLETED'}\n- **Confirmation Email**: ${resData.customer_email || user?.email || 'harsh.awasthik@gmail.com'}\n\n🔒 **Chat Finalized**: Payment for this vehicle transaction is complete. No further chats can be sent to the application for this order session.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       isPaymentSuccess: true
     };
@@ -842,6 +844,33 @@ export function App() {
         }
       }
 
+      // 4. DISCOVERY_FORM Action: Build FormCard A2UI surface for preference tuning
+      if (!a2uiSurface && action === 'DISCOVERY_FORM') {
+        const prefilled = agentRes.prefilledFilters || {};
+        a2uiSurface = {
+          type: 'a2ui_surface',
+          surface_id: `surf_form_${Date.now()}`,
+          layout: 'vertical_stack',
+          components: [
+            {
+              id: `comp_form_${Date.now()}`,
+              component: 'FormCard',
+              props: {
+                title: 'Interactive Vehicle Preference & Spec Tuning',
+                subtitle: 'Adjust criteria below to update inventory match recommendations.',
+                brand: prefilled.preset_brand || searchParams.brand || 'All Brands',
+                mode: prefilled.preset_transaction_type || activeTxType || 'BUY',
+                bodyStyle: prefilled.preset_body_style || searchParams.body_style || 'SUV',
+                fuelType: prefilled.preset_fuel_type || searchParams.fuel_type || 'Electric',
+                budgetMaxUsd: prefilled.preset_max_price || searchParams.max_price || 65000,
+                dailyRateMaxUsd: 140,
+                minSeating: prefilled.preset_seating ? Number(prefilled.preset_seating) : (searchParams.seating_capacity ? Number(searchParams.seating_capacity) : 5)
+              }
+            }
+          ]
+        };
+      }
+
       // Update streamMsgId in place with complete metadata and A2UI surface (single agent message per user turn)
       setMessages((prev) =>
         prev.map((msg) =>
@@ -1179,11 +1208,38 @@ function extractFilterUpdatesFromAnswers(
   // Called when user selects a car card to Rent or Buy
   const handleSelectCarForTransaction = (car: CarItem, mode: 'RENT' | 'BUY') => {
     if (isPaymentCompleted) return;
+    const invId = car.inventory_id || car.inventoryId || 101;
+    const carTitle = `${car.model_year || ''} ${car.brand_name || car.brand || ''} ${car.model_name || car.model || ''} ${car.trim_name || car.trimName || ''}`.trim();
+    const carImage = car.primary_image_url || car.primaryImageUrl || getCarImageUrl(car.brand_name || car.brand, undefined);
+    const carPrice = car.listing_price_usd || car.priceUsd || 55000;
+    const carRentalRate = car.rental_daily_rate_usd || car.rentalDailyRateUsd || 85;
+
+    const a2uiSurface: A2UISurfacePayload = {
+      type: 'a2ui_surface',
+      surface_id: `surf_pay_${Date.now()}`,
+      layout: 'vertical_stack',
+      components: [
+        {
+          id: `comp_pay_${Date.now()}`,
+          component: 'PaymentCard',
+          props: {
+            inventoryId: invId,
+            vehicle: carTitle,
+            primaryImageUrl: carImage,
+            priceUsd: carPrice,
+            rentalDailyRateUsd: carRentalRate,
+            mode: mode === 'RENT' ? 'RENTAL' : 'PURCHASE'
+          }
+        }
+      ]
+    };
+
     const reply: ChatMessage = {
       id: `agt_${Date.now()}`,
       sender: 'agent',
-      text: `Selected **${car.model_year} ${car.brand_name} ${car.model_name} ${car.trim_name}** for **${mode}**. I have opened the Driveo Unified Payment Gateway below to complete your order:`,
+      text: `Selected **${carTitle}** for **${mode}**. I have opened the Driveo Unified Payment Gateway below to complete your order:`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      a2uiSurface,
       widgetType: 'payment_gateway',
       widgetData: { car, mode }
     };
@@ -1397,6 +1453,14 @@ function extractFilterUpdatesFromAnswers(
                       onSubmitFilters={handleApplyFilters}
                       onInstantBuy={(id) => handleFindCarAndCheckout(id, 'BUY')}
                       onQuickRent={(id) => handleFindCarAndCheckout(id, 'RENT')}
+                      onAuthorizePayment={async (inventoryId, method, mode) => {
+                        handlePaymentSuccess({
+                          order_id: `ORD-${Date.now()}`,
+                          amount_paid: mode === 'RENTAL' ? 850 : 55000,
+                          transaction_type: mode || 'PURCHASE',
+                          customer_email: user?.email || 'harsh.awasthik@gmail.com'
+                        });
+                      }}
                       onCompare={(vName) => handleSendMessage(vName ? `Compare specs for ${vName}` : 'Compare top vehicles in detail')}
                       onAnswersChange={(answers) => {
                         sessionMemoryRef.current.questionnaireAnswers = answers;
@@ -1408,22 +1472,19 @@ function extractFilterUpdatesFromAnswers(
                   </div>
                 )}
 
-                {/* Render Filter Form Widget */}
-                {msg.widgetType === 'filter_form' && (
+                {/* Render Filter Form Widget via FormCard MCP App */}
+                {msg.widgetType === 'filter_form' && !msg.a2uiSurface && (
                   <div className="mt-3">
-                    <FilterFormWidget
-                      initialTransactionType={msg.widgetData?.preset_transaction_type}
-                      initialMinPrice={msg.widgetData?.preset_min_price}
-                      initialMaxPrice={msg.widgetData?.preset_max_price}
-                      initialBodyStyle={msg.widgetData?.preset_body_style}
-                      initialFuelType={msg.widgetData?.preset_fuel_type}
-                      initialBrand={msg.widgetData?.preset_brand}
-                      initialSeating={msg.widgetData?.preset_seating}
-                      initialMinHp={msg.widgetData?.preset_min_hp}
-                      initialMinTorque={msg.widgetData?.preset_min_torque}
-                      initialDrivetrain={msg.widgetData?.preset_drivetrain}
-                      initialShowTech={msg.widgetData?.preset_show_tech}
-                      isPrefilledByAgent={!!msg.widgetData}
+                    <FormCard
+                      title="Interactive Vehicle Preference Tuning"
+                      subtitle="Adjust options below to search dealership inventory."
+                      brand={msg.widgetData?.preset_brand || 'All Brands'}
+                      mode={msg.widgetData?.preset_transaction_type || 'BUY'}
+                      bodyStyle={msg.widgetData?.preset_body_style || 'SUV'}
+                      fuelType={msg.widgetData?.preset_fuel_type || 'Electric'}
+                      budgetMaxUsd={msg.widgetData?.preset_max_price || 65000}
+                      dailyRateMaxUsd={140}
+                      minSeating={msg.widgetData?.preset_seating ? Number(msg.widgetData.preset_seating) : 5}
                       onSubmitFilters={handleApplyFilters}
                     />
                   </div>
@@ -1452,14 +1513,24 @@ function extractFilterUpdatesFromAnswers(
                   </div>
                 )}
 
-                {/* Render Payment Gateway Widget */}
-                {msg.widgetType === 'payment_gateway' && msg.widgetData && (
+                {/* Render Payment Gateway Widget via PaymentCard MCP App */}
+                {msg.widgetType === 'payment_gateway' && msg.widgetData && !msg.a2uiSurface && (
                   <div className="mt-3">
-                    <PaymentGatewayWidget
-                      car={msg.widgetData.car}
-                      initialMode={msg.widgetData.mode}
-                      currentUser={user}
-                      onPaymentSuccess={handlePaymentSuccess}
+                    <PaymentCard
+                      inventoryId={msg.widgetData.car?.inventory_id || msg.widgetData.car?.inventoryId || 101}
+                      vehicle={`${msg.widgetData.car?.model_year || ''} ${msg.widgetData.car?.brand_name || ''} ${msg.widgetData.car?.model_name || ''} ${msg.widgetData.car?.trim_name || ''}`.trim() || 'BMW i4 eDrive40'}
+                      primaryImageUrl={msg.widgetData.car?.primary_image_url || msg.widgetData.car?.primaryImageUrl}
+                      priceUsd={msg.widgetData.car?.listing_price_usd || msg.widgetData.car?.priceUsd || 55000}
+                      rentalDailyRateUsd={msg.widgetData.car?.rental_daily_rate_usd || msg.widgetData.car?.rentalDailyRateUsd || 85}
+                      mode={msg.widgetData.mode === 'RENT' ? 'RENTAL' : 'PURCHASE'}
+                      onAuthorizePayment={async (inventoryId, method, pMode) => {
+                        handlePaymentSuccess({
+                          order_id: `ORD-${Date.now()}`,
+                          amount_paid: (pMode || msg.widgetData.mode) === 'RENT' || (pMode || msg.widgetData.mode) === 'RENTAL' ? 850 : (msg.widgetData.car?.listing_price_usd || 55000),
+                          transaction_type: pMode || msg.widgetData.mode || 'PURCHASE',
+                          customer_email: user?.email || 'harsh.awasthik@gmail.com'
+                        });
+                      }}
                     />
                   </div>
                 )}

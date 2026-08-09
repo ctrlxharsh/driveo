@@ -86,9 +86,6 @@ htmlcov/
 *.db-shm
 *.db-wal
 
-# Track database in repository
-!apps/cardealer/car_database.sqlite
-!services/car-scraper/car_database.sqlite
 
 # ==========================================
 # Temp Files, Dumps & Large Exports

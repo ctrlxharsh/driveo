@@ -95,8 +95,13 @@ export const A2UIRenderer: React.FC<A2UIRendererProps> = ({
           />
         );
       case 'FormCard':
-        // Removed repeating FormCard in favor of the single Dealership MCP Application (FilterFormWidget)
-        return null;
+        return (
+          <FormCard
+            key={node.id}
+            {...(node.props as any)}
+            onSubmitFilters={onSubmitFilters}
+          />
+        );
       case 'PaymentCard':
         return (
           <PaymentCard
