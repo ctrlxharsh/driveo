@@ -1,4 +1,4 @@
-# 🚗 Amulate: AI Automotive Matchmaker & Autonomous Dealership Network
+# 🚗 Driveo: AI Automotive Matchmaker & Autonomous Dealership Network
 
 > **Production Monorepo Architecture** combining **Driveo** (AI Conversational Vehicle Purchasing Agent), **CarDealer.com** (Multi-Brand Dealership Platform & FastMCP App Server), and **Car Scraper** (Automotive Data Pipeline & FastMCP Catalog).
 
