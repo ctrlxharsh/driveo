@@ -7,8 +7,11 @@ RUN npm ci
 
 COPY . .
 
+ENV PORT=4000
+ENV NODE_ENV=production
+
+RUN npm run build
+
 EXPOSE 4000
 
-ENV PORT=4000
-
-CMD ["npm", "run", "dev"]
+CMD ["npm", "start"]
