@@ -10,11 +10,11 @@ echo "=========================================================="
 
 # 1. Start CarDealer Next.js Marketplace (Port 3000)
 echo "🚀 [1/5] Launching CarDealer.com Marketplace (Port 3000)..."
-cd /app/apps/cardealer && npm run dev &
+cd /app/apps/cardealer && PORT=3000 npm run dev &
 
 # 2. Start Node/TS MCP Apps & Better-Auth Server (Port 4000)
 echo "🚀 [2/5] Launching Node/TS MCP App & Auth Server (Port 4000)..."
-cd /app/apps/cardealer/mcp-app-server && npm run dev &
+cd /app/apps/cardealer/mcp-app-server && PORT=4000 npm run dev &
 
 # 3. Start FastMCP Python Brand & Payment Cluster
 echo "🚀 [3/5] Launching FastMCP Brand & Payment Servers..."
@@ -26,7 +26,7 @@ cd /app/services/car-scraper && python3 mcp_car_server.py &
 
 # 5. Start Driveo AI Vehicle Matchmaker UI (Port 5173)
 echo "🚀 [5/5] Launching Driveo AI Matchmaker Frontend (Port 5173)..."
-cd /app/apps/driveo && npm run dev -- --host 0.0.0.0 &
+cd /app/apps/driveo && npm run dev -- --host 0.0.0.0 --port 5173 &
 
 echo "=========================================================="
 echo "✅ Monorepo Services Active:"

@@ -30,7 +30,6 @@ COPY . .
 # Expose ports for Next.js (3000), MCP Server (4000), and Driveo Vite UI (5173)
 EXPOSE 3000 4000 5173
 
-ENV PORT=3000
 ENV DB_PATH=/app/apps/cardealer/car_database.sqlite
 
 RUN chmod +x /app/entrypoint.sh
