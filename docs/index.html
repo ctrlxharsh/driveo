@@ -1,34 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amulate — AI Automotive Matchmaker & Autonomous Dealership Network</title>
-  <meta name="description" content="Production Monorepo Architecture combining Driveo AI Purchasing Agent, CarDealer.com Marketplace, and FastMCP Catalog Engine.">
+  <title>Amulate Monorepo — GitHub & Notion Style Documentation</title>
+  <meta name="description" content="Official documentation for Amulate: Driveo AI Matchmaker, CarDealer.com Marketplace, and FastMCP Cluster.">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=SF+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Stylesheet -->
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(99, 102, 241, 0.3);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-indigo: #6366f1;
-      --accent-purple: #8b5cf6;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --font-heading: 'Outfit', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --bg-main: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --bg-callout: #f1f5f9;
+      --border-color: #d0d7de;
+      --border-subtle: #e8ebed;
+      --text-main: #1f2328;
+      --text-muted: #636c76;
+      --text-link: #0969da;
+      --accent-blue: #0969da;
+      --accent-green: #1a7f37;
+      --accent-purple: #8250df;
+      --code-bg: #f6f8fa;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     * {
@@ -38,882 +37,705 @@
     }
 
     body {
-      font-family: var(--font-body);
-      background-color: var(--bg-dark);
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
       color: var(--text-main);
       line-height: 1.6;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 65%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
-      background-attachment: fixed;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Grid Background Effect */
-    .grid-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Navigation */
-    header {
+    /* GitHub Top Header */
+    .gh-header {
+      background-color: #f6f8fa;
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       position: sticky;
       top: 0;
-      backdrop-filter: blur(20px);
-      background: rgba(9, 13, 22, 0.85);
-      border-bottom: 1px solid var(--border-color);
       z-index: 100;
     }
 
-    .nav-wrapper {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 76px;
-    }
-
-    .brand-logo-group {
+    .gh-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-logo-group img {
-      height: 40px;
-      width: auto;
-      border-radius: 8px;
-    }
-
-    .brand-title {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
+      gap: 8px;
       font-size: 0.95rem;
-      transition: all 0.2s ease;
+      color: var(--text-muted);
     }
 
-    .nav-links a:hover {
+    .gh-breadcrumb i {
+      font-size: 1.1rem;
       color: var(--text-main);
     }
 
-    .btn-github {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .gh-breadcrumb a {
+      color: var(--text-link);
       text-decoration: none;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 600;
     }
 
-    .btn-github:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    .gh-breadcrumb a:hover {
+      text-decoration: underline;
     }
 
-    /* Hero Section */
-    .hero-section {
-      padding: 90px 0 60px;
-      text-align: center;
+    .gh-actions {
+      display: flex;
+      gap: 10px;
     }
 
-    .badge-pill {
+    .gh-btn {
+      background-color: #f6f8fa;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #818cf8;
-      padding: 8px 18px;
-      border-radius: 9999px;
-      font-size: 0.88rem;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(27,31,36,0.04);
+      transition: background-color 0.15s ease;
+    }
+
+    .gh-btn:hover {
+      background-color: #eff2f5;
+      border-color: #8c959f;
+    }
+
+    .gh-btn-primary {
+      background-color: #1f883d;
+      color: #ffffff;
+      border-color: rgba(27,31,36,0.15);
       font-weight: 600;
-      margin-bottom: 28px;
-      animation: pulseGlow 3s infinite alternate;
     }
 
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.2); }
-      100% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.45); }
+    .gh-btn-primary:hover {
+      background-color: #1a7f37;
     }
 
-    .hero-title {
-      font-family: var(--font-heading);
+    /* Notion Layout */
+    .notion-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Notion Page Header */
+    .notion-page-icon {
       font-size: 3.5rem;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 24px;
-      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      display: inline-block;
     }
 
-    .hero-title span {
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .notion-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 16px;
     }
 
-    .hero-subtitle {
-      font-size: 1.25rem;
+    /* Notion Property Table */
+    .notion-properties {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 16px;
+      font-size: 0.9rem;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .prop-label {
       color: var(--text-muted);
-      max-width: 820px;
-      margin: 0 auto 40px;
-      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
     }
 
-    /* Terminal Snippet Card */
-    .quick-command-card {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      max-width: 760px;
-      margin: 0 auto 60px;
+    .prop-value {
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notion-tag {
+      background-color: #ddf4ff;
+      color: #0969da;
+      border: 1px solid rgba(54,143,255,0.2);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .notion-tag-green {
+      background-color: #dafbe1;
+      color: #1a7f37;
+      border-color: rgba(74,194,107,0.2);
+    }
+
+    .notion-tag-purple {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+      border-color: rgba(168,85,247,0.2);
+    }
+
+    /* Notion Callout Box */
+    .notion-callout {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      font-size: 1.25rem;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .callout-content {
+      flex: 1;
+    }
+
+    .callout-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .callout-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* GitHub Style Code Box */
+    .gh-code-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      margin-bottom: 32px;
     }
 
-    .command-header {
-      background: rgba(30, 41, 59, 0.6);
-      padding: 12px 20px;
+    .gh-code-header {
+      background-color: #f6f8fa;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-    .dot-red { background: #ef4444; }
-    .dot-yellow { background: #f59e0b; }
-    .dot-green { background: #10b981; }
-
-    .command-title {
       font-size: 0.85rem;
       color: var(--text-muted);
-      font-family: monospace;
+      font-family: var(--font-mono);
     }
 
-    .command-body {
-      padding: 20px 24px;
+    .gh-code-body {
+      background-color: #ffffff;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #1f2328;
+      overflow-x: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Fira Code', monospace, sans-serif;
-      font-size: 1.05rem;
-      background: #090d16;
-    }
-
-    .command-text {
-      color: #38bdf8;
-      word-break: break-all;
-      text-align: left;
-    }
-
-    .command-text span {
-      color: #a7f3d0;
     }
 
     .btn-copy {
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: #818cf8;
-      padding: 8px 16px;
-      border-radius: 8px;
+      background: #f6f8fa;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
       white-space: nowrap;
-      margin-left: 16px;
     }
 
     .btn-copy:hover {
-      background: rgba(99, 102, 241, 0.4);
-      color: #fff;
+      background-color: #eff2f5;
     }
 
-    /* Platform Pillars Cards Grid */
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-title {
-      font-family: var(--font-heading);
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-top: 8px;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 28px;
-      margin-bottom: 80px;
-    }
-
-    .card-pillar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 32px;
-      backdrop-filter: blur(12px);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-pillar::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent-indigo), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .card-pillar:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-accent);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .card-pillar:hover::before {
-      opacity: 1;
-    }
-
-    .pillar-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .pillar-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .icon-driveo {
-      background: rgba(139, 92, 246, 0.15);
-      color: #a855f7;
-      border: 1px solid rgba(139, 92, 246, 0.3);
-    }
-
-    .icon-cardealer {
-      background: rgba(59, 130, 246, 0.15);
-      color: #3b82f6;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-
-    .icon-scraper {
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .pillar-title {
-      font-family: var(--font-heading);
+    /* Section Headings */
+    h2.notion-h2 {
       font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .pillar-badge {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .pillar-body {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
-
-    .feature-list i {
-      color: var(--accent-emerald);
-      font-size: 0.85rem;
-    }
-
-    /* Tabbed Setup Guide */
-    .tabs-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      overflow: hidden;
-      margin-bottom: 80px;
-      backdrop-filter: blur(16px);
-    }
-
-    .tab-buttons {
-      display: flex;
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 20px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
       font-weight: 600;
-      cursor: pointer;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
-      transition: all 0.2s ease;
-      border-bottom: 2px solid transparent;
     }
 
-    .tab-btn:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.02);
+    h3.notion-h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 24px 0 12px;
     }
 
-    .tab-btn.active {
-      color: var(--accent-indigo);
-      background: rgba(99, 102, 241, 0.08);
-      border-bottom-color: var(--accent-indigo);
+    /* Notion Columns & Cards */
+    .notion-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
-    .tab-content {
-      padding: 36px;
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .code-block {
-      background: #070a12;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
+    .notion-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
       padding: 20px;
-      font-family: 'Fira Code', monospace, sans-serif;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-      overflow-x: auto;
-      margin: 16px 0;
-      position: relative;
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .code-comment { color: #64748b; }
-    .code-cmd { color: #38bdf8; }
-    .code-arg { color: #a7f3d0; }
-
-    /* Environment Keys Section */
-    .env-info-box {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      margin-bottom: 60px;
+    .notion-card:hover {
+      border-color: #0969da;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     }
 
-    .env-icon {
-      font-size: 1.8rem;
-      color: var(--accent-emerald);
-      flex-shrink: 0;
-      margin-top: 4px;
+    .card-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
     }
 
-    .env-title {
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #10b981;
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
       margin-bottom: 6px;
     }
 
-    .env-desc {
-      color: #cbd5e1;
-      font-size: 0.95rem;
+    .card-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
-    /* Brand Showcase */
-    .brand-logos-flex {
+    /* Tabs Component */
+    .tab-nav {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 40px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-      padding: 30px;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 16px;
-      border: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
     }
 
-    .brand-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      opacity: 0.8;
-      transition: all 0.3s ease;
-    }
-
-    .brand-item:hover {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    .brand-item img {
-      height: 36px;
-      width: auto;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
-    }
-
-    .brand-name {
-      font-size: 0.78rem;
+    .tab-link {
+      padding: 10px 16px;
+      border: none;
+      background: none;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab-link:hover {
+      color: var(--text-main);
+    }
+
+    .tab-link.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
       font-weight: 600;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Brand Showcase Grid */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .brand-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      background-color: var(--bg-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .brand-card:hover {
+      background-color: #ffffff;
+      border-color: #0969da;
+    }
+
+    .brand-card img {
+      height: 32px;
+      width: auto;
+      margin-bottom: 8px;
+      object-fit: contain;
+    }
+
+    .brand-card span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+    }
+
+    /* GitHub Style Alert Boxes */
+    .gh-alert {
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      margin: 20px 0;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .gh-alert-tip {
+      background-color: #dafbe1;
+      border-color: #4ac26b;
+      color: #1a7f37;
+    }
+
+    .gh-alert-note {
+      background-color: #ddf4ff;
+      border-color: #54a3ff;
+      color: #0969da;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border-color);
-      padding: 50px 0;
+      padding: 40px 0;
+      margin-top: 60px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      background: rgba(9, 13, 22, 0.95);
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 20px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
+    footer a {
+      color: var(--text-link);
       text-decoration: none;
-      transition: color 0.2s ease;
     }
 
-    .footer-links a:hover {
-      color: var(--text-main);
+    footer a:hover {
+      text-decoration: underline;
     }
 
     /* Toast Notification */
     #toast {
       visibility: hidden;
-      min-width: 250px;
-      background-color: #10b981;
-      color: #fff;
+      min-width: 220px;
+      background-color: #1f2328;
+      color: #ffffff;
       text-align: center;
-      border-radius: 8px;
-      padding: 14px 24px;
+      border-radius: 6px;
+      padding: 10px 16px;
       position: fixed;
       z-index: 1000;
-      bottom: 30px;
-      right: 30px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      bottom: 24px;
+      right: 24px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       opacity: 0;
-      transition: opacity 0.3s, bottom 0.3s;
+      transition: opacity 0.2s ease, bottom 0.2s ease;
     }
 
     #toast.show {
       visibility: visible;
       opacity: 1;
-      bottom: 40px;
-    }
-
-    @media (max-width: 768px) {
-      .hero-title { font-size: 2.4rem; }
-      .pillars-grid { grid-template-columns: 1fr; }
-      .tab-buttons { flex-direction: column; }
-      .command-body { flex-direction: column; gap: 12px; }
-      .btn-copy { margin-left: 0; width: 100%; text-align: center; }
+      bottom: 32px;
     }
   </style>
 </head>
 <body>
 
-  <div class="grid-overlay"></div>
+  <!-- GitHub Top Bar Navigation -->
+  <header class="gh-header">
+    <div class="gh-breadcrumb">
+      <i class="fa-brands fa-github"></i>
+      <a href="https://github.com/ctrlxharsh">ctrlxharsh</a>
+      <span>/</span>
+      <a href="https://github.com/ctrlxharsh/driveo" style="color: var(--text-main);">driveo</a>
+      <span class="notion-tag">Public Monorepo</span>
+    </div>
 
-  <!-- Header Navigation -->
-  <header>
-    <div class="container">
-      <div class="nav-wrapper">
-        <a href="#" class="brand-logo-group">
-          <img src="assets/driveo-logo.png" alt="Amulate Logo">
-          <span class="brand-title">Amulate</span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#pillars">Architecture</a></li>
-          <li><a href="#deploy">Deployment</a></li>
-          <li><a href="#env">Environment</a></li>
-          <li>
-            <a href="https://github.com/ctrlxharsh/driveo" target="_blank" class="btn-github">
-              <i class="fa-brands fa-github"></i> GitHub
-            </a>
-          </li>
-        </ul>
-      </div>
+    <div class="gh-actions">
+      <a href="https://hub.docker.com/r/ctrlxharsh/amulate" target="_blank" class="gh-btn">
+        <i class="fa-brands fa-docker" style="color: #0969da;"></i> Docker Hub
+      </a>
+      <a href="https://github.com/ctrlxharsh/driveo" target="_blank" class="gh-btn gh-btn-primary">
+        <i class="fa-regular fa-star"></i> Star Repository
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="overview">
-    <div class="container">
-      <div class="badge-pill">
-        <i class="fa-brands fa-docker"></i> Official Docker Hub Image Available
-      </div>
-      <h1 class="hero-title">
-        AI Automotive Matchmaker & <br><span>Autonomous Dealership Suite</span>
-      </h1>
-      <p class="hero-subtitle">
-        A unified production monorepo connecting <strong>Driveo</strong> (AI Conversational Agent), 
-        <strong>CarDealer.com</strong> (Multi-Brand Marketplace & MCP App Server), and <strong>Car Scraper</strong> (3,301 Trim Automotive Catalog Engine).
-      </p>
+  <!-- Main Notion-Style Document -->
+  <div class="notion-wrapper">
+    
+    <!-- Page Header Icon & Title -->
+    <div class="notion-page-icon">🚗</div>
+    <h1 class="notion-title">Amulate Monorepo Documentation</h1>
 
-      <!-- Quick Command Bar -->
-      <div class="quick-command-card">
-        <div class="command-header">
-          <div class="window-dots">
-            <div class="dot dot-red"></div>
-            <div class="dot dot-yellow"></div>
-            <div class="dot dot-green"></div>
-          </div>
-          <span class="command-title">Single Command Monorepo Docker Launch</span>
-        </div>
-        <div class="command-body">
-          <div class="command-text">
-            <span>docker run</span> -d -p 3000:3000 -p 4000:4000 -p 5173:5173 ctrlxharsh/amulate:latest
-          </div>
-          <button class="btn-copy" onclick="copyCommand('docker run -d -p 3000:3000 -p 4000:4000 -p 5173:5173 ctrlxharsh/amulate:latest')">
-            <i class="fa-regular fa-copy"></i> Copy
-          </button>
+    <!-- Notion Metadata Table -->
+    <div class="notion-properties">
+      <div class="prop-label"><i class="fa-solid fa-cube"></i> Architecture</div>
+      <div class="prop-value">Unified Micro-Apps Monorepo</div>
+
+      <div class="prop-label"><i class="fa-brands fa-docker"></i> Docker Image</div>
+      <div class="prop-value">
+        <code style="font-family: var(--font-mono); background: #f6f8fa; padding: 2px 6px; border-radius: 4px; border: 1px solid #d0d7de;">ctrlxharsh/amulate:latest</code>
+        <span class="notion-tag notion-tag-green">Official Build</span>
+      </div>
+
+      <div class="prop-label"><i class="fa-solid fa-layer-group"></i> Components</div>
+      <div class="prop-value">
+        <span class="notion-tag notion-tag-purple">Driveo AI Agent</span>
+        <span class="notion-tag">CarDealer Marketplace</span>
+        <span class="notion-tag notion-tag-green">FastMCP Cluster</span>
+      </div>
+
+      <div class="prop-label"><i class="fa-solid fa-database"></i> Database</div>
+      <div class="prop-value">Relational SQLite (3,301 Master Vehicle Trims)</div>
+    </div>
+
+    <!-- Notion Callout: Single Command Docker Run -->
+    <div class="notion-callout">
+      <div class="callout-icon">
+        <i class="fa-solid fa-lightbulb"></i>
+      </div>
+      <div class="callout-content">
+        <div class="callout-title">One-Line Docker Launch</div>
+        <div class="callout-desc">
+          Run the entire monorepo suite (Driveo UI, Next.js Marketplace, TS MCP Server, and Python FastMCP cluster) in 1 single command.
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Monorepo Pillars Section -->
-  <section class="container" id="pillars">
-    <div class="section-title-wrap">
-      <h2 class="section-title">The Three Pillars of Amulate</h2>
-      <p class="section-desc">Decoupled micro-apps built into a seamless, high-performance monorepo platform.</p>
+    <!-- GitHub Style Code snippet box -->
+    <div class="gh-code-card">
+      <div class="gh-code-header">
+        <span>bash — terminal</span>
+        <span>Docker Hub Image</span>
+      </div>
+      <div class="gh-code-body">
+        <code style="color: #0969da; font-weight: 500;">docker run -d -p 3000:3000 -p 4000:4000 -p 5173:5173 ctrlxharsh/amulate:latest</code>
+        <button class="btn-copy" onclick="copyCode('docker run -d -p 3000:3000 -p 4000:4000 -p 5173:5173 ctrlxharsh/amulate:latest')">
+          <i class="fa-regular fa-copy"></i> Copy
+        </button>
+      </div>
     </div>
 
-    <div class="pillars-grid">
+    <!-- Section 1: Overview & Monorepo Pillars -->
+    <h2 class="notion-h2"><i class="fa-solid fa-sitemap" style="color: #0969da;"></i> Monorepo Pillars Overview</h2>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">
+      The Amulate platform combines three specialized micro-applications into a unified autonomous automotive purchasing network:
+    </p>
+
+    <div class="notion-columns">
       <!-- Driveo Card -->
-      <div class="card-pillar">
-        <div class="pillar-header">
-          <div class="pillar-icon icon-driveo">
-            <i class="fa-solid fa-comments"></i>
-          </div>
-          <div>
-            <h3 class="pillar-title">Driveo AI Agent</h3>
-            <span class="pillar-badge">React 19 • Vite • CopilotKit</span>
-          </div>
+      <div class="notion-card">
+        <div class="card-icon" style="color: #8250df;"><i class="fa-solid fa-robot"></i></div>
+        <div class="card-title">Driveo AI Purchasing Agent</div>
+        <div class="card-text">
+          React 19 & Vite conversational UI powered by CopilotKit and Better-Auth. Features in-chat 1-click buy & rental checkout streams.
         </div>
-        <p class="pillar-body">
-          Conversational vehicle purchasing agent with interactive preference tuning, Better-Auth session persistence, and in-chat 1-click checkout.
-        </p>
-        <ul class="feature-list">
-          <li><i class="fa-solid fa-check"></i> In-Chat Buy & Rent Checkout</li>
-          <li><i class="fa-solid fa-check"></i> Interactive Vehicle Preference Tuner</li>
-          <li><i class="fa-solid fa-check"></i> Langfuse Telemetry & LLM Tracing</li>
-        </ul>
       </div>
 
       <!-- CarDealer Card -->
-      <div class="card-pillar">
-        <div class="pillar-header">
-          <div class="pillar-icon icon-cardealer">
-            <i class="fa-solid fa-car-side"></i>
-          </div>
-          <div>
-            <h3 class="pillar-title">CarDealer.com</h3>
-            <span class="pillar-badge">Next.js 15 • Node/TS MCP Server</span>
-          </div>
-        </div>
-        <p class="pillar-body">
-          Multi-brand dealership marketplace portal and Node/TS FastMCP App Server operating on native high-speed <code>node:sqlite</code>.
-        </p>
-        <ul class="feature-list">
-          <li><i class="fa-solid fa-check"></i> 3,301 Master Vehicle Trims</li>
-          <li><i class="fa-solid fa-check"></i> Declarative MCP Tool Endpoints</li>
-          <li><i class="fa-solid fa-check"></i> Unified Better-Auth User Engine</li>
-        </ul>
-      </div>
-
-      <!-- Car Scraper Card -->
-      <div class="card-pillar">
-        <div class="pillar-header">
-          <div class="pillar-icon icon-scraper">
-            <i class="fa-solid fa-gears"></i>
-          </div>
-          <div>
-            <h3 class="pillar-title">Car Scraper & Catalog</h3>
-            <span class="pillar-badge">Python 3.11 • FastMCP Cluster</span>
-          </div>
-        </div>
-        <p class="pillar-body">
-          Automotive data pipeline & FastMCP catalog runner serving brand-scoped tools (BMW, Tesla, Ford, Toyota, Chevrolet, Tata).
-        </p>
-        <ul class="feature-list">
-          <li><i class="fa-solid fa-check"></i> Automated Catalog Normalization</li>
-          <li><i class="fa-solid fa-check"></i> 6 Brand FastMCP Python Servers</li>
-          <li><i class="fa-solid fa-check"></i> Real-time Engineering Specs Query</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Brand Logos Bar -->
-    <div style="text-align: center; margin-bottom: 80px;">
-      <h3 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Supported Dealership Inventory Brands</h3>
-      <div class="brand-logos-flex">
-        <div class="brand-item">
-          <img src="assets/brands/bmw.svg" alt="BMW">
-          <span class="brand-name">BMW</span>
-        </div>
-        <div class="brand-item">
-          <img src="assets/brands/tesla.svg" alt="Tesla">
-          <span class="brand-name">Tesla</span>
-        </div>
-        <div class="brand-item">
-          <img src="assets/brands/ford.svg" alt="Ford">
-          <span class="brand-name">Ford</span>
-        </div>
-        <div class="brand-item">
-          <img src="assets/brands/toyota.svg" alt="Toyota">
-          <span class="brand-name">Toyota</span>
-        </div>
-        <div class="brand-item">
-          <img src="assets/brands/chevrolet.png" alt="Chevrolet">
-          <span class="brand-name">Chevrolet</span>
-        </div>
-        <div class="brand-item">
-          <img src="assets/brands/tata.svg" alt="Tata">
-          <span class="brand-name">Tata</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Deployment Guide -->
-  <section class="container" id="deploy">
-    <div class="section-title-wrap">
-      <h2 class="section-title">Deployment & Quickstart Options</h2>
-      <p class="section-desc">Choose your preferred method to launch the entire monorepo platform.</p>
-    </div>
-
-    <div class="tabs-card">
-      <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab(0)">
-          <i class="fa-brands fa-docker"></i> Single Docker Container
-        </button>
-        <button class="tab-btn" onclick="switchTab(1)">
-          <i class="fa-solid fa-layer-group"></i> Docker Compose
-        </button>
-        <button class="tab-btn" onclick="switchTab(2)">
-          <i class="fa-brands fa-github"></i> Native Local Setup
-        </button>
-      </div>
-
-      <!-- Tab 1: Single Docker Container -->
-      <div class="tab-content active" id="tab-0">
-        <h3>Launch via Official Docker Hub Image</h3>
-        <p style="color: var(--text-muted); margin-top: 6px;">Pull the pre-built unified image containing all 5 monorepo services in 1 container:</p>
-        
-        <div class="code-block">
-          <span class="code-comment"># Pull and run the complete Amulate platform with 1 command</span><br>
-          <span class="code-cmd">docker run</span> -d \<br>
-          &nbsp;&nbsp;<span class="code-arg">-p 3000:3000</span> \<br>
-          &nbsp;&nbsp;<span class="code-arg">-p 4000:4000</span> \<br>
-          &nbsp;&nbsp;<span class="code-arg">-p 5173:5173</span> \<br>
-          &nbsp;&nbsp;<span class="code-arg">ctrlxharsh/amulate:latest</span>
-        </div>
-
-        <p style="margin-top: 16px; color: var(--text-muted); font-size: 0.95rem;">
-          <strong>Exposed Endpoints:</strong><br>
-          • 💬 Driveo AI Matchmaker: <a href="http://localhost:5173" target="_blank" style="color: var(--accent-indigo);">http://localhost:5173</a><br>
-          • 🏢 CarDealer Marketplace: <a href="http://localhost:3000" target="_blank" style="color: var(--accent-indigo);">http://localhost:3000</a><br>
-          • 🔌 MCP App & Auth Server: <a href="http://localhost:4000/health" target="_blank" style="color: var(--accent-indigo);">http://localhost:4000/health</a>
-        </p>
-      </div>
-
-      <!-- Tab 2: Docker Compose -->
-      <div class="tab-content" id="tab-1">
-        <h3>Multi-Container Docker Compose</h3>
-        <p style="color: var(--text-muted); margin-top: 6px;">Clone the repository and run all containerized services using Compose:</p>
-
-        <div class="code-block">
-          <span class="code-comment"># 1. Clone the monorepo</span><br>
-          <span class="code-cmd">git clone</span> https://github.com/ctrlxharsh/driveo.git<br>
-          <span class="code-cmd">cd</span> driveo<br><br>
-          <span class="code-comment"># 2. Start all services via Compose</span><br>
-          <span class="code-cmd">docker compose up</span> --build -d
+      <div class="notion-card">
+        <div class="card-icon" style="color: #0969da;"><i class="fa-solid fa-store"></i></div>
+        <div class="card-title">CarDealer.com Marketplace</div>
+        <div class="card-text">
+          Next.js 15 App Router marketplace & embedded Node/TS MCP server running on high-speed native <code>node:sqlite</code> database.
         </div>
       </div>
 
-      <!-- Tab 3: Native Local Setup -->
-      <div class="tab-content" id="tab-2">
-        <h3>Run Natively Step-by-Step</h3>
-        <p style="color: var(--text-muted); margin-top: 6px;">Launch individual Node.js and Python processes locally on your machine:</p>
-
-        <div class="code-block">
-          <span class="code-comment"># 1. CarDealer Next.js Marketplace</span><br>
-          <span class="code-cmd">cd</span> apps/cardealer && npm run dev &nbsp;&nbsp;<span class="code-comment"># http://localhost:3000</span><br><br>
-          <span class="code-comment"># 2. Node/TS MCP Apps & Auth Server</span><br>
-          <span class="code-cmd">cd</span> apps/cardealer/mcp-app-server && npm run dev &nbsp;&nbsp;<span class="code-comment"># http://localhost:4000</span><br><br>
-          <span class="code-comment"># 3. FastMCP Python Brand Servers</span><br>
-          <span class="code-cmd">cd</span> apps/cardealer && python3 run_all_mcp_servers.py<br><br>
-          <span class="code-comment"># 4. Driveo AI Matchmaker Frontend</span><br>
-          <span class="code-cmd">cd</span> apps/driveo && npm run dev &nbsp;&nbsp;<span class="code-comment"># http://localhost:5173</span>
+      <!-- FastMCP Card -->
+      <div class="card-pillar notion-card">
+        <div class="card-icon" style="color: #1a7f37;"><i class="fa-solid fa-server"></i></div>
+        <div class="card-title">FastMCP Python Catalog</div>
+        <div class="card-text">
+          Python 3.11 data pipeline and brand-scoped FastMCP servers (BMW, Tesla, Ford, Toyota, Chevrolet, Tata, Payment).
         </div>
       </div>
     </div>
 
-    <!-- Security & Env Info Banner -->
-    <div class="env-info-box" id="env">
-      <div class="env-icon">
-        <i class="fa-solid fa-shield-halved"></i>
+    <!-- Section 2: Deployment Guide Tabs -->
+    <h2 class="notion-h2"><i class="fa-solid fa-terminal" style="color: #1a7f37;"></i> Deployment & Quickstart</h2>
+
+    <div class="tab-nav">
+      <button class="tab-link active" onclick="openTab(event, 'tab-docker')">Docker Single Image</button>
+      <button class="tab-link" onclick="openTab(event, 'tab-compose')">Docker Compose</button>
+      <button class="tab-link" onclick="openTab(event, 'tab-local')">Native Local Setup</button>
+    </div>
+
+    <!-- Tab: Docker -->
+    <div id="tab-docker" class="tab-pane active">
+      <p style="color: var(--text-muted); margin-bottom: 12px;">Pull and run the pre-built unified container from Docker Hub:</p>
+      
+      <div class="gh-code-card">
+        <div class="gh-code-header"><span>Docker Terminal</span></div>
+        <div class="gh-code-body" style="display: block;">
+          <pre style="font-family: var(--font-mono); margin: 0; line-height: 1.5;">docker run -d \
+  -p 3000:3000 \
+  -p 4000:4000 \
+  -p 5173:5173 \
+  ctrlxharsh/amulate:latest</pre>
+        </div>
       </div>
+
+      <div class="gh-alert gh-alert-tip">
+        <i class="fa-solid fa-circle-check" style="font-size: 1.1rem; margin-top: 2px;"></i>
+        <div>
+          <strong>Active Container Endpoints:</strong><br>
+          • 💬 Driveo AI Matchmaker: <a href="http://localhost:5173" target="_blank" style="color: var(--text-link);">http://localhost:5173</a><br>
+          • 🏢 CarDealer Marketplace: <a href="http://localhost:3000" target="_blank" style="color: var(--text-link);">http://localhost:3000</a><br>
+          • 🔌 MCP App & Auth API: <a href="http://localhost:4000/health" target="_blank" style="color: var(--text-link);">http://localhost:4000/health</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Compose -->
+    <div id="tab-compose" class="tab-pane">
+      <p style="color: var(--text-muted); margin-bottom: 12px;">Build and run all 5 services using Docker Compose:</p>
+      
+      <div class="gh-code-card">
+        <div class="gh-code-header"><span>Docker Compose</span></div>
+        <div class="gh-code-body" style="display: block;">
+          <pre style="font-family: var(--font-mono); margin: 0; line-height: 1.5;">git clone https://github.com/ctrlxharsh/driveo.git
+cd driveo
+docker compose up --build -d</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Local -->
+    <div id="tab-local" class="tab-pane">
+      <p style="color: var(--text-muted); margin-bottom: 12px;">Run Node.js and Python servers step-by-step natively:</p>
+
+      <div class="gh-code-card">
+        <div class="gh-code-header"><span>Native CLI</span></div>
+        <div class="gh-code-body" style="display: block;">
+          <pre style="font-family: var(--font-mono); margin: 0; line-height: 1.5;"># 1. Start CarDealer Next.js App
+cd apps/cardealer && npm run dev
+
+# 2. Start TS MCP & Auth Server
+cd apps/cardealer/mcp-app-server && npm run dev
+
+# 3. Start FastMCP Brand Servers
+cd apps/cardealer && python3 run_all_mcp_servers.py
+
+# 4. Start Driveo AI Frontend
+cd apps/driveo && npm run dev</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Environment Variables & Security -->
+    <h2 class="notion-h2"><i class="fa-solid fa-key" style="color: #8250df;"></i> Environment & Secret Safety</h2>
+    
+    <div class="gh-alert gh-alert-note">
+      <i class="fa-solid fa-shield" style="font-size: 1.1rem; margin-top: 2px;"></i>
       <div>
-        <h4 class="env-title">Zero-Configuration & Environment Key Safety</h4>
-        <p class="env-desc">
-          <strong>Built-In Zero Config:</strong> The database (<code>car_database.sqlite</code>) is baked directly into the image, so the application runs completely out-of-the-box.<br>
-          <strong>Secrets Privacy:</strong> Your private <code>.env</code> file is safely excluded via <code>.dockerignore</code>. If users want custom Langfuse telemetry keys or SMTP passwords, they pass them at runtime using <code>--env-file .env</code> or <code>-e LANGFUSE_PUBLIC_KEY="..."</code>.
-        </p>
+        <strong>Zero-Config Database & Secret Privacy:</strong><br>
+        • The 3,301 trim database (<code>car_database.sqlite</code>) is pre-baked inside the image so the container works out-of-the-box.<br>
+        • Secret <code>.env</code> files are safely excluded via <code>.dockerignore</code>. Users can optionally pass their own custom keys at runtime via <code>--env-file .env</code> or <code>-e LANGFUSE_PUBLIC_KEY="..."</code>.
       </div>
     </div>
-  </section>
+
+    <!-- Section 4: Brand Catalog Showcase -->
+    <h2 class="notion-h2"><i class="fa-solid fa-car" style="color: #0969da;"></i> Supported Automotive Catalog Brands</h2>
+    <p style="color: var(--text-muted);">Real-time relational SQLite database supporting 3,301 master trims across major brands:</p>
+
+    <div class="brand-grid">
+      <div class="brand-card">
+        <img src="assets/brands/bmw.svg" alt="BMW">
+        <span>BMW</span>
+      </div>
+      <div class="brand-card">
+        <img src="assets/brands/tesla.svg" alt="Tesla">
+        <span>Tesla</span>
+      </div>
+      <div class="brand-card">
+        <img src="assets/brands/ford.svg" alt="Ford">
+        <span>Ford</span>
+      </div>
+      <div class="brand-card">
+        <img src="assets/brands/toyota.svg" alt="Toyota">
+        <span>Toyota</span>
+      </div>
+      <div class="brand-card">
+        <img src="assets/brands/chevrolet.png" alt="Chevrolet">
+        <span>Chevrolet</span>
+      </div>
+      <div class="brand-card">
+        <img src="assets/brands/tata.svg" alt="Tata">
+        <span>Tata</span>
+      </div>
+    </div>
+
+  </div>
 
   <!-- Footer -->
   <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/ctrlxharsh/driveo" target="_blank"><i class="fa-brands fa-github"></i> GitHub Repository</a>
-        <a href="https://hub.docker.com/r/ctrlxharsh/amulate" target="_blank"><i class="fa-brands fa-docker"></i> Docker Hub</a>
-        <a href="http://localhost:3000" target="_blank"><i class="fa-solid fa-car"></i> CarDealer</a>
-        <a href="http://localhost:5173" target="_blank"><i class="fa-solid fa-robot"></i> Driveo AI</a>
-      </div>
-      <p>© 2026 Amulate AI Automotive Platform. Built with React 19, Next.js 15, Node/TS MCP & FastMCP.</p>
+    <div class="notion-wrapper" style="padding-top: 0; padding-bottom: 0;">
+      <p>
+        <a href="https://github.com/ctrlxharsh/driveo" target="_blank"><i class="fa-brands fa-github"></i> GitHub Repository</a> • 
+        <a href="https://hub.docker.com/r/ctrlxharsh/amulate" target="_blank"><i class="fa-brands fa-docker"></i> Docker Hub</a> • 
+        <a href="http://localhost:3000" target="_blank">CarDealer.com</a> • 
+        <a href="http://localhost:5173" target="_blank">Driveo AI</a>
+      </p>
+      <p style="margin-top: 8px;">© 2026 Amulate Monorepo Architecture. Built with Notion & GitHub Light Aesthetics.</p>
     </div>
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast">Command copied to clipboard!</div>
+  <div id="toast">Copied to clipboard!</div>
 
   <script>
-    function copyCommand(text) {
+    function copyCode(text) {
       navigator.clipboard.writeText(text);
       const toast = document.getElementById("toast");
       toast.className = "show";
-      setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2500);
+      setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2000);
     }
 
-    function switchTab(index) {
-      const buttons = document.querySelectorAll('.tab-btn');
-      const contents = document.querySelectorAll('.tab-content');
+    function openTab(evt, tabId) {
+      const tabPanes = document.querySelectorAll('.tab-pane');
+      const tabLinks = document.querySelectorAll('.tab-link');
 
-      buttons.forEach((btn, i) => {
-        if (i === index) {
-          btn.classList.add('active');
-          contents[i].classList.add('active');
-        } else {
-          btn.classList.remove('active');
-          contents[i].classList.remove('active');
-        }
-      });
+      tabPanes.forEach(pane => pane.classList.remove('active'));
+      tabLinks.forEach(link => link.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
     }
   </script>
 </body>
