@@ -50,6 +50,7 @@ export default function Footer() {
               width={220} 
               height={48} 
               className="h-10 sm:h-11 w-auto object-contain" 
+              style={{ height: 'auto' }}
             />
           </a>
           <p className="text-xs text-slate-500 leading-relaxed">

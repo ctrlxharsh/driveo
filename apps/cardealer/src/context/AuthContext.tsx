@@ -25,6 +25,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const fetchSession = async () => {
     try {
       const res = await fetch('/api/auth/session');
+      if (!res.ok) return;
       const data = await res.json();
       if (data.user) {
         setUser(data.user);
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'switch_role', role }),
       });
+      if (!res.ok) return;
       const data = await res.json();
       if (data.user) {
         setUser(data.user);
@@ -67,6 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'login', email }),
       });
+      if (!res.ok) return false;
       const data = await res.json();
       if (data.user) {
         setUser(data.user);
@@ -89,6 +92,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'register', name, email, role }),
       });
+      if (!res.ok) return false;
       const data = await res.json();
       if (data.user) {
         setUser(data.user);
@@ -106,12 +110,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     setIsLoading(true);
     try {
-      await fetch('/api/auth/session', {
+      const res = await fetch('/api/auth/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'logout' }),
       });
-      setUser(null);
+      if (res.ok) {
+        setUser(null);
+      }
     } finally {
       setIsLoading(false);
     }
