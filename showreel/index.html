@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARSH // 15-SECOND MOTION DESIGN MASTER SHOWREEL 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060709;
+      --card-bg: rgba(14, 17, 23, 0.75);
+      --border: rgba(255, 255, 255, 0.1);
+      --cyan: #00F0FF;
+      --magenta: #FF0055;
+      --gold: #FFE600;
+      --text: #F0F4F8;
+      --muted: #8A99AD;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient background mesh */
+    .ambient-glow {
+      position: fixed;
+      top: -20%;
+      left: 20%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.04) 0%, rgba(255, 0, 85, 0.03) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 7, 9, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .monogram-badge {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(0, 240, 255, 0.05);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    }
+
+    .brand-title h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .brand-title p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--cyan);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Video Player Screen */
+    .viewport-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.05);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Custom Futuristic Player Controls */
+    .player-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 28px;
+      background: linear-gradient(transparent, rgba(6, 7, 9, 0.95));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.3s;
+    }
+
+    .timeline-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-bar-wrap {
+      position: relative;
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .progress-bar-thumb {
+      position: absolute;
+      right: -6px;
+      top: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .act-markers {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .act-notch {
+      position: absolute;
+      top: -2px;
+      width: 2px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .control-buttons-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-ctrl {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-ctrl:hover {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-ctrl.active {
+      background: var(--cyan);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .timecode-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    /* Act Navigator Pills */
+    .acts-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .act-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .act-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.1);
+    }
+
+    .act-card.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.06);
+    }
+
+    .act-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .act-card.active::before {
+      background: var(--cyan);
+    }
+
+    .act-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .act-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .act-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* Deep Dive Breakdown Section */
+    .breakdown-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .dossier-column h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .dossier-column p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #BAC7D5;
+      margin-bottom: 16px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    .spec-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .spec-table td:first-child {
+      color: var(--cyan);
+      width: 45%;
+    }
+
+    .spec-table td:last-child {
+      color: #fff;
+    }
+
+    /* Download and Actions Bar */
+    .actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      background: rgba(0, 240, 255, 0.03);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 8px;
+    }
+
+    .download-group {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #060709;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(6, 7, 9, 0.95);
+    }
+
+    @media (max-width: 900px) {
+      .acts-nav-grid { grid-template-columns: 1fr; }
+      .breakdown-section { grid-template-columns: 1fr; }
+      header, main, footer { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-group">
+      <div class="monogram-badge">H</div>
+      <div class="brand-title">
+        <h1>HARSH</h1>
+        <p>DIRECTOR OF MOTION & COMPUTATIONAL DESIGN</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div>SPEC: 1080P @ 60 FPS</div>
+      <div>AUDIO: 48kHz STEREO</div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>NOMINAL // 15.00s MASTER</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main>
+    <div class="viewport-container" id="playerWrap">
+      <video id="videoPlayer" preload="auto" playsinline>
+        <source src="showreel_1080p.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Overlay Controls -->
+      <div class="player-controls">
+        <div class="timeline-container">
+          <div class="progress-bar-wrap" id="progressBar">
+            <div class="progress-bar-fill" id="progressFill">
+              <div class="progress-bar-thumb"></div>
+            </div>
+            <!-- Act markers -->
+            <div class="act-markers">
+              <div class="act-notch" style="left: 0%;"></div>
+              <div class="act-notch" style="left: 20%;"></div>
+              <div class="act-notch" style="left: 40%;"></div>
+              <div class="act-notch" style="left: 60%;"></div>
+              <div class="act-notch" style="left: 80%;"></div>
+            </div>
+          </div>
+          <div class="timecode-display" id="timecodeDisplay">00:00:00:00</div>
+        </div>
+
+        <div class="control-buttons-row">
+          <div class="controls-left">
+            <button class="btn-ctrl active" id="playBtn">▶ PLAY</button>
+            <button class="btn-ctrl" id="stepBackBtn">◀ -1F</button>
+            <button class="btn-ctrl" id="stepFwdBtn">+1F ▶</button>
+            <button class="btn-ctrl" id="muteBtn">AUDIO ON</button>
+          </div>
+          <div class="controls-right">
+            <button class="btn-ctrl" id="speedBtn">1.0x</button>
+            <button class="btn-ctrl" id="loopBtn">LOOP: ON</button>
+            <button class="btn-ctrl" id="fsBtn">⛶ FULLSCREEN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Act Selection Cards -->
+    <div class="acts-nav-grid">
+      <div class="act-card active" data-time="0.0">
+        <div class="act-num">ACT 01 // 0.0s - 3.0s</div>
+        <div class="act-title">Kinetic Algorithm</div>
+        <div class="act-time">Swiss Grid & Type Splice</div>
+      </div>
+      <div class="act-card" data-time="3.0">
+        <div class="act-num">ACT 02 // 3.0s - 6.0s</div>
+        <div class="act-title">3D Parametric Form</div>
+        <div class="act-time">Torus Knot & Geodesic Icosahedron</div>
+      </div>
+      <div class="act-card" data-time="6.0">
+        <div class="act-num">ACT 03 // 6.0s - 9.0s</div>
+        <div class="act-title">Spatial Product UI</div>
+        <div class="act-time">Audio FFT & Motion Physics</div>
+      </div>
+      <div class="act-card" data-time="9.0">
+        <div class="act-num">ACT 04 // 9.0s - 12.0s</div>
+        <div class="act-title">The Singularity</div>
+        <div class="act-time">5,000 Particle Supernova</div>
+      </div>
+      <div class="act-card" data-time="12.0">
+        <div class="act-num">ACT 05 // 12.0s - 15.0s</div>
+        <div class="act-title">Monolith Lockup</div>
+        <div class="act-time">Signature Resume Dossier</div>
+      </div>
+    </div>
+
+    <!-- Technical Dossier & Production Breakdown -->
+    <div class="breakdown-section">
+      <div class="dossier-column">
+        <h2>DIRECTION & MOTION PHILOSOPHY</h2>
+        <p>
+          This 15-second showreel was engineered to establish instant creative dominance. Every single frame operates on high-velocity cubic-bezier easing, mathematical harmonic ratios, and real-time procedural geometry.
+        </p>
+        <p>
+          Moving beyond flat motion graphics, the reel blends typographic deconstruction, procedural 3D topological surfaces, interactive spatial interface choreography, and particle fluid dynamics—timed down to the exact millisecond with custom synthesized sound design.
+        </p>
+        <div style="margin-top: 24px;">
+          <a href="showreel_1080p.mp4" download class="btn-primary">↓ DOWNLOAD 1080P60 MASTER (MP4)</a>
+        </div>
+      </div>
+
+      <div class="dossier-column">
+        <h2>PRODUCTION TELEMETRY</h2>
+        <table class="spec-table">
+          <tr>
+            <td>FORMAT / CODEC</td>
+            <td>H.264 / AVC 1080p (1920x1080) High Profile</td>
+          </tr>
+          <tr>
+            <td>FRAME RATE</td>
+            <td>60.00 FPS (900 Frames Exact)</td>
+          </tr>
+          <tr>
+            <td>AUDIO MASTER</td>
+            <td>48.0 kHz 320kbps AAC Stereo (128 BPM)</td>
+          </tr>
+          <tr>
+            <td>EASING PHYSICS</td>
+            <td>Exponential Ease-Out, Elastic Spring, Back Overshoot</td>
+          </tr>
+          <tr>
+            <td>PROCEDURAL SYSTEMS</td>
+            <td>Parametric Torus Knot, Geodesic Icosahedron, Clifford Attractor</td>
+          </tr>
+          <tr>
+            <td>POST-PROCESSING</td>
+            <td>Dynamic RGB Chromatic Dispersion, Bloom, Anamorphic Streak</td>
+          </tr>
+          <tr>
+            <td>AVAILABILITY</td>
+            <td>Select Commissions, Studio Direction & Lead Roles</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="actions-bar">
+      <div>
+        <div style="font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: #fff;">READY FOR ELEVATED MOTION PRODUCTION</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); margin-top: 4px;">HARSH.DESIGN  •  CONTACT@HARSH.DESIGN</div>
+      </div>
+      <div class="download-group">
+        <a href="soundtrack.wav" download class="btn-secondary">DOWNLOAD AUDIO STEM (.WAV)</a>
+        <a href="showreel_1080p.mp4" download class="btn-primary">GET BROADCAST MP4</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>HARSH MOTION SHOWREEL // MMXXVI</div>
+    <div>ENGINEERED WITH COMPUTATIONAL MATHEMATICS & HIGH-DENSITY MOTION</div>
+    <div>ALL RIGHTS RESERVED</div>
+  </footer>
+
+  <!-- Script for Player Interaction -->
+  <script>
+    const video = document.getElementById('videoPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const timecodeDisplay = document.getElementById('timecodeDisplay');
+    const stepBackBtn = document.getElementById('stepBackBtn');
+    const stepFwdBtn = document.getElementById('stepFwdBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const fsBtn = document.getElementById('fsBtn');
+    const actCards = document.querySelectorAll('.act-card');
+
+    let isLooping = true;
+    let playbackSpeeds = [0.25, 0.5, 1.0, 1.5, 2.0];
+    let currentSpeedIdx = 2; // 1.0x
+
+    // Format Timecode: HH:MM:SS:FF
+    function formatTimecode(time, fps = 60) {
+      const totalFrames = Math.floor(time * fps);
+      const frames = totalFrames % fps;
+      const totalSeconds = Math.floor(time);
+      const seconds = totalSeconds % 60;
+      const minutes = Math.floor(totalSeconds / 60) % 60;
+      const hours = Math.floor(totalSeconds / 3600);
+      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+    }
+
+    // Play/Pause Toggle
+    function togglePlay() {
+      if (video.paused || video.ended) {
+        video.play();
+        playBtn.innerText = '⏸ PAUSE';
+        playBtn.classList.add('active');
+      } else {
+        video.pause();
+        playBtn.innerText = '▶ PLAY';
+        playBtn.classList.remove('active');
+      }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+
+    // Update Progress Bar & Timecode
+    video.addEventListener('timeupdate', () => {
+      const dur = video.duration || 15.0;
+      const progress = (video.currentTime / dur) * 100;
+      progressFill.style.width = `${progress}%`;
+      timecodeDisplay.innerText = formatTimecode(video.currentTime);
+
+      // Highlight active Act card
+      const cur = video.currentTime;
+      actCards.forEach(card => {
+        const t = parseFloat(card.dataset.time);
+        if (cur >= t && cur < t + 3.0) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    });
+
+    // Seek on Timeline Click
+    progressBar.addEventListener('click', (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = clickX / rect.width;
+      const dur = video.duration || 15.0;
+      video.currentTime = pct * dur;
+    });
+
+    // Frame-by-Frame Stepping (1/60s)
+    stepBackBtn.addEventListener('click', () => {
+      video.pause();
+      video.currentTime = Math.max(0, video.currentTime - (1 / 60));
+    });
+
+    stepFwdBtn.addEventListener('click', () => {
+      video.pause();
+      video.currentTime = Math.min(video.duration || 15.0, video.currentTime + (1 / 60));
+    });
+
+    // Mute Toggle
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.innerText = video.muted ? 'AUDIO MUTED' : 'AUDIO ON';
+      muteBtn.style.color = video.muted ? 'var(--magenta)' : '#fff';
+    });
+
+    // Speed Cycle
+    speedBtn.addEventListener('click', () => {
+      currentSpeedIdx = (currentSpeedIdx + 1) % playbackSpeeds.length;
+      const spd = playbackSpeeds[currentSpeedIdx];
+      video.playbackRate = spd;
+      speedBtn.innerText = `${spd.toFixed(2)}x`;
+    });
+
+    // Loop Toggle
+    loopBtn.addEventListener('click', () => {
+      isLooping = !isLooping;
+      video.loop = isLooping;
+      loopBtn.innerText = `LOOP: ${isLooping ? 'ON' : 'OFF'}`;
+      loopBtn.style.color = isLooping ? 'var(--cyan)' : 'var(--muted)';
+    });
+    video.loop = true;
+
+    // Fullscreen Toggle
+    fsBtn.addEventListener('click', () => {
+      const wrap = document.getElementById('playerWrap');
+      if (!document.fullscreenElement) {
+        wrap.requestFullscreen().catch(err => alert(err.message));
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Act Card Navigation
+    actCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const t = parseFloat(card.dataset.time);
+        video.currentTime = t;
+        video.play();
+        playBtn.innerText = '⏸ PAUSE';
+      });
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        video.pause();
+        video.currentTime = Math.max(0, video.currentTime - (1 / 60));
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        video.pause();
+        video.currentTime = Math.min(video.duration || 15.0, video.currentTime + (1 / 60));
+      } else if (e.key >= '1' && e.key <= '5') {
+        const idx = parseInt(e.key) - 1;
+        video.currentTime = idx * 3.0;
+      } else if (e.key === 'f' || e.key === 'F') {
+        fsBtn.click();
+      } else if (e.key === 'm' || e.key === 'M') {
+        muteBtn.click();
+      }
+    });
+
+    // Auto-play attempt on initial interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      video.play().catch(() => {
+        // Autoplay policy prevented playback, wait for user click
+        playBtn.innerText = '▶ PLAY';
+      });
+    });
+  </script>
+</body>
+</html>
